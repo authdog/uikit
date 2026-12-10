@@ -1,0 +1,76 @@
+"use client"
+
+import { useState } from "react"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { AuthFrame, AuthHeading } from "@/components/auth/auth-frame"
+
+export type MagicLinkProps = {
+  title?: string
+  description?: string
+  sentTitle?: string
+  submitLabel?: string
+  className?: string
+  onSubmit?: (email: string) => void | Promise<void>
+}
+
+export function MagicLink({
+  title = "Email me a sign-in link",
+  description = "We will send a one-time link. It expires in 10 minutes.",
+  sentTitle = "Check your inbox",
+  submitLabel = "Send link",
+  className,
+  onSubmit,
+}: MagicLinkProps) {
+  const [sentTo, setSentTo] = useState<string | null>(null)
+
+  if (sentTo) {
+    return (
+      <AuthFrame className={className}>
+        <AuthHeading
+          title={sentTitle}
+          description={`We sent a sign-in link to ${sentTo}.`}
+        />
+        <Button
+          type="button"
+          variant="outline"
+          className="w-full"
+          onClick={() => setSentTo(null)}
+        >
+          Use a different email
+        </Button>
+      </AuthFrame>
+    )
+  }
+
+  return (
+    <AuthFrame className={className}>
+      <AuthHeading title={title} description={description} />
+      <form
+        className="grid gap-4"
+        onSubmit={(event) => {
+          event.preventDefault()
+          const data = new FormData(event.currentTarget)
+          const email = String(data.get("email") ?? "")
+          setSentTo(email)
+          void onSubmit?.(email)
+        }}
+      >
+        <div className="grid gap-2">
+          <Label htmlFor="magic-email">Email</Label>
+          <Input
+            id="magic-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+          />
+        </div>
+        <Button type="submit" className="w-full">
+          {submitLabel}
+        </Button>
+      </form>
+    </AuthFrame>
+  )
+}

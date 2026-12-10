@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sessions",
+  "type": "registry:block",
+  "title": "Sessions",
+  "description": "Devices signed in to the account, with a way to sign one out.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "path": "components/auth/auth-frame.tsx",
+      "type": "registry:component",
+      "target": "components/auth/auth-frame.tsx",
+      "content": "import type { ReactNode } from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport function AuthFrame({\n  className,\n  children,\n}: {\n  className?: string\n  children: ReactNode\n}) {\n  return (\n    <div\n      className={cn(\n        \"mx-auto w-full max-w-[400px] rounded-xl border bg-card text-card-foreground shadow-sm\",\n        className,\n      )}\n    >\n      <div className=\"flex flex-col gap-6 p-6 sm:p-8\">{children}</div>\n    </div>\n  )\n}\n\nexport function AuthHeading({\n  title,\n  description,\n}: {\n  title: string\n  description?: string\n}) {\n  return (\n    <div className=\"space-y-1.5 text-center\">\n      <h1 className=\"text-xl font-semibold tracking-tight\">{title}</h1>\n      {description ? (\n        <p className=\"text-sm text-balance text-muted-foreground\">\n          {description}\n        </p>\n      ) : null}\n    </div>\n  )\n}\n\nexport function AuthDivider({ children = \"or\" }: { children?: ReactNode }) {\n  return (\n    <div className=\"relative text-center text-xs uppercase tracking-wide text-muted-foreground\">\n      <div className=\"absolute inset-0 flex items-center\" aria-hidden>\n        <span className=\"w-full border-t\" />\n      </div>\n      <span className=\"relative bg-card px-2\">{children}</span>\n    </div>\n  )\n}\n\nexport function AuthFooter({ children }: { children: ReactNode }) {\n  return (\n    <p className=\"text-center text-sm text-muted-foreground\">{children}</p>\n  )\n}\n"
+    },
+    {
+      "path": "components/auth/sessions.tsx",
+      "type": "registry:component",
+      "target": "components/auth/sessions.tsx",
+      "content": "\"use client\"\n\nimport { Monitor, Smartphone } from \"lucide-react\"\nimport { useState } from \"react\"\nimport { Button } from \"@/components/ui/button\"\nimport { AuthFrame, AuthHeading } from \"@/components/auth/auth-frame\"\n\nexport type SessionDevice = {\n  id: string\n  name: string\n  detail: string\n  current?: boolean\n  mobile?: boolean\n}\n\nconst DEFAULT_SESSIONS: SessionDevice[] = [\n  {\n    id: \"mac\",\n    name: \"MacBook Pro\",\n    detail: \"Chrome · This device\",\n    current: true,\n  },\n  {\n    id: \"iphone\",\n    name: \"iPhone\",\n    detail: \"Safari · 2 hours ago\",\n    mobile: true,\n  },\n  {\n    id: \"windows\",\n    name: \"Windows PC\",\n    detail: \"Edge · Yesterday\",\n  },\n]\n\nexport type SessionsProps = {\n  title?: string\n  description?: string\n  sessions?: SessionDevice[]\n  className?: string\n  onRevoke?: (id: string) => void | Promise<void>\n}\n\nexport function Sessions({\n  title = \"Sessions\",\n  description = \"Devices that are signed in to this account.\",\n  sessions = DEFAULT_SESSIONS,\n  className,\n  onRevoke,\n}: SessionsProps) {\n  const [removed, setRemoved] = useState<string[]>([])\n  const visible = sessions.filter((session) => !removed.includes(session.id))\n\n  return (\n    <AuthFrame className={className}>\n      <AuthHeading title={title} description={description} />\n      <ul className=\"grid gap-2\">\n        {visible.map((session) => {\n          const Icon = session.mobile ? Smartphone : Monitor\n          return (\n            <li\n              key={session.id}\n              className=\"flex items-center gap-3 rounded-lg border px-3 py-2.5\"\n            >\n              <Icon className=\"size-4 shrink-0 text-muted-foreground\" />\n              <span className=\"min-w-0 flex-1\">\n                <span className=\"block truncate text-sm font-medium\">\n                  {session.name}\n                  {session.current ? (\n                    <span className=\"ml-2 text-xs font-normal text-muted-foreground\">\n                      Current\n                    </span>\n                  ) : null}\n                </span>\n                <span className=\"block truncate text-xs text-muted-foreground\">\n                  {session.detail}\n                </span>\n              </span>\n              {session.current ? null : (\n                <Button\n                  type=\"button\"\n                  variant=\"ghost\"\n                  size=\"sm\"\n                  onClick={() => {\n                    setRemoved((ids) => [...ids, session.id])\n                    void onRevoke?.(session.id)\n                  }}\n                >\n                  Sign out\n                </Button>\n              )}\n            </li>\n          )\n        })}\n      </ul>\n    </AuthFrame>\n  )\n}\n"
+    }
+  ]
+}

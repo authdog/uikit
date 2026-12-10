@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "user-menu",
+  "type": "registry:block",
+  "title": "Account menu",
+  "description": "Avatar button that opens the signed-in account menu.",
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "path": "components/auth/user-menu.tsx",
+      "type": "registry:component",
+      "target": "components/auth/user-menu.tsx",
+      "content": "\"use client\"\n\nimport { useEffect, useId, useRef, useState } from \"react\"\nimport { Button } from \"@/components/ui/button\"\nimport { cn } from \"@/lib/utils\"\n\nexport type UserMenuProps = {\n  name?: string\n  email?: string\n  className?: string\n  onSignOut?: () => void | Promise<void>\n}\n\nfunction initials(name: string) {\n  return name\n    .split(\" \")\n    .slice(0, 2)\n    .map((part) => part[0] ?? \"\")\n    .join(\"\")\n    .toUpperCase()\n}\n\nexport function UserMenu({\n  name = \"Alex Chen\",\n  email = \"alex@northwind.dev\",\n  className,\n  onSignOut,\n}: UserMenuProps) {\n  const [open, setOpen] = useState(false)\n  const root = useRef<HTMLDivElement>(null)\n  const menuId = useId()\n\n  useEffect(() => {\n    if (!open) return\n    function onPointer(event: MouseEvent) {\n      if (!root.current?.contains(event.target as Node)) setOpen(false)\n    }\n    function onKey(event: KeyboardEvent) {\n      if (event.key === \"Escape\") setOpen(false)\n    }\n    document.addEventListener(\"mousedown\", onPointer)\n    document.addEventListener(\"keydown\", onKey)\n    return () => {\n      document.removeEventListener(\"mousedown\", onPointer)\n      document.removeEventListener(\"keydown\", onKey)\n    }\n  }, [open])\n\n  return (\n    <div ref={root} className={cn(\"relative inline-flex\", className)}>\n      <Button\n        type=\"button\"\n        variant=\"outline\"\n        className=\"h-10 gap-2 px-2\"\n        aria-expanded={open}\n        aria-haspopup=\"menu\"\n        aria-controls={menuId}\n        onClick={() => setOpen((value) => !value)}\n      >\n        <span className=\"grid size-7 place-items-center rounded-full bg-primary text-xs font-medium text-primary-foreground\">\n          {initials(name)}\n        </span>\n        <span className=\"max-w-32 truncate text-sm\">{name}</span>\n      </Button>\n      {open ? (\n        <div\n          id={menuId}\n          role=\"menu\"\n          className=\"absolute top-12 right-0 z-10 w-56 rounded-lg border bg-popover p-1 text-popover-foreground shadow-md\"\n        >\n          <div className=\"px-2 py-1.5\">\n            <p className=\"truncate text-sm font-medium\">{name}</p>\n            <p className=\"truncate text-xs text-muted-foreground\">{email}</p>\n          </div>\n          <button\n            type=\"button\"\n            role=\"menuitem\"\n            className=\"w-full rounded-md px-2 py-1.5 text-left text-sm hover:bg-accent\"\n            onClick={() => {\n              setOpen(false)\n              void onSignOut?.()\n            }}\n          >\n            Sign out\n          </button>\n        </div>\n      ) : null}\n    </div>\n  )\n}\n"
+    }
+  ]
+}

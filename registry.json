@@ -1,0 +1,130 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "@authdog",
+  "homepage": "https://www.authdog.com/product/uikit",
+  "items": [
+    {
+      "name": "auth",
+      "type": "registry:block",
+      "title": "Auth UI kit",
+      "description": "Sign-in, sign-up, passcode, magic link, password reset, sessions, security, and the account menu.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button", "input", "label"],
+      "files": [
+        { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
+        { "path": "src/components/auth/provider-icon.tsx", "type": "registry:component", "target": "components/auth/provider-icon.tsx" },
+        { "path": "src/components/auth/sign-in.tsx", "type": "registry:component", "target": "components/auth/sign-in.tsx" },
+        { "path": "src/components/auth/sign-up.tsx", "type": "registry:component", "target": "components/auth/sign-up.tsx" },
+        { "path": "src/components/auth/otp.tsx", "type": "registry:component", "target": "components/auth/otp.tsx" },
+        { "path": "src/components/auth/magic-link.tsx", "type": "registry:component", "target": "components/auth/magic-link.tsx" },
+        { "path": "src/components/auth/forgot-password.tsx", "type": "registry:component", "target": "components/auth/forgot-password.tsx" },
+        { "path": "src/components/auth/reset-password.tsx", "type": "registry:component", "target": "components/auth/reset-password.tsx" },
+        { "path": "src/components/auth/sessions.tsx", "type": "registry:component", "target": "components/auth/sessions.tsx" },
+        { "path": "src/components/auth/security.tsx", "type": "registry:component", "target": "components/auth/security.tsx" },
+        { "path": "src/components/auth/user-menu.tsx", "type": "registry:component", "target": "components/auth/user-menu.tsx" }
+      ]
+    },
+    {
+      "name": "sign-in",
+      "type": "registry:block",
+      "title": "Sign in",
+      "description": "Email, password, and social sign-in.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button", "input", "label"],
+      "files": [
+        { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
+        { "path": "src/components/auth/provider-icon.tsx", "type": "registry:component", "target": "components/auth/provider-icon.tsx" },
+        { "path": "src/components/auth/sign-in.tsx", "type": "registry:component", "target": "components/auth/sign-in.tsx" }
+      ]
+    },
+    {
+      "name": "sign-up",
+      "type": "registry:block",
+      "title": "Sign up",
+      "description": "Name, email, password, and social sign-up.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button", "input", "label"],
+      "files": [
+        { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
+        { "path": "src/components/auth/provider-icon.tsx", "type": "registry:component", "target": "components/auth/provider-icon.tsx" },
+        { "path": "src/components/auth/sign-up.tsx", "type": "registry:component", "target": "components/auth/sign-up.tsx" }
+      ]
+    },
+    {
+      "name": "otp",
+      "type": "registry:block",
+      "title": "One-time passcode",
+      "description": "Six-digit authenticator code, with paste and keyboard support.",
+      "registryDependencies": ["button"],
+      "files": [
+        { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
+        { "path": "src/components/auth/otp.tsx", "type": "registry:component", "target": "components/auth/otp.tsx" }
+      ]
+    },
+    {
+      "name": "magic-link",
+      "type": "registry:block",
+      "title": "Magic link",
+      "description": "Ask for an email, then confirm the link was sent.",
+      "registryDependencies": ["button", "input", "label"],
+      "files": [
+        { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
+        { "path": "src/components/auth/magic-link.tsx", "type": "registry:component", "target": "components/auth/magic-link.tsx" }
+      ]
+    },
+    {
+      "name": "forgot-password",
+      "type": "registry:block",
+      "title": "Forgot password",
+      "description": "Request a password reset link.",
+      "registryDependencies": ["button", "input", "label"],
+      "files": [
+        { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
+        { "path": "src/components/auth/forgot-password.tsx", "type": "registry:component", "target": "components/auth/forgot-password.tsx" }
+      ]
+    },
+    {
+      "name": "reset-password",
+      "type": "registry:block",
+      "title": "Reset password",
+      "description": "Choose a new password and confirm it.",
+      "registryDependencies": ["button", "input", "label"],
+      "files": [
+        { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
+        { "path": "src/components/auth/reset-password.tsx", "type": "registry:component", "target": "components/auth/reset-password.tsx" }
+      ]
+    },
+    {
+      "name": "sessions",
+      "type": "registry:block",
+      "title": "Sessions",
+      "description": "Devices signed in to the account, with a way to sign one out.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button"],
+      "files": [
+        { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
+        { "path": "src/components/auth/sessions.tsx", "type": "registry:component", "target": "components/auth/sessions.tsx" }
+      ]
+    },
+    {
+      "name": "security",
+      "type": "registry:block",
+      "title": "Sign-in methods",
+      "description": "Passkeys, authenticator, email codes, password, and recovery codes.",
+      "files": [
+        { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
+        { "path": "src/components/auth/security.tsx", "type": "registry:component", "target": "components/auth/security.tsx" }
+      ]
+    },
+    {
+      "name": "user-menu",
+      "type": "registry:block",
+      "title": "Account menu",
+      "description": "Avatar button that opens the signed-in account menu.",
+      "registryDependencies": ["button"],
+      "files": [
+        { "path": "src/components/auth/user-menu.tsx", "type": "registry:component", "target": "components/auth/user-menu.tsx" }
+      ]
+    }
+  ]
+}

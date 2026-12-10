@@ -1,0 +1,23 @@
+{
+  "name": "@authdog/uikit",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Authentication screens you copy into your project and theme like shadcn.",
+  "scripts": {
+    "registry": "node scripts/build-registry.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "lucide-react": "^0.562.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "^5.9.3"
+  }
+}

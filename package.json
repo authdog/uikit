@@ -2,10 +2,11 @@
   "name": "@authdog/uikit",
   "version": "0.0.0",
   "private": true,
+  "packageManager": "bun@1.4.4",
   "type": "module",
   "description": "Authentication screens you copy into your project and theme like shadcn.",
   "scripts": {
-    "registry": "node scripts/build-registry.mjs",
+    "registry": "bun scripts/build-registry.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

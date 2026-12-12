@@ -45,10 +45,10 @@ export function LoginPage() {
 
 ## Install
 
-The project needs Node 20 and a [shadcn](https://ui.shadcn.com) setup (Tailwind and CSS variables).
+The project needs [Bun](https://bun.sh) and a [shadcn](https://ui.shadcn.com) setup (Tailwind and CSS variables).
 
 ```bash
-npx shadcn@latest add https://www.authdog.com/r/auth.json
+bunx --bun shadcn@latest add https://www.authdog.com/r/auth.json
 ```
 
 ## Features

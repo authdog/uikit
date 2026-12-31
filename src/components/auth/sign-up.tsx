@@ -1,5 +1,6 @@
 "use client"
 
+import { type ReactNode, useId } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -19,12 +20,37 @@ const DEFAULT_PROVIDERS: AuthProvider[] = [
   { id: "github", name: "GitHub" },
 ]
 
+/** Every fixed string on the screen. Pass the ones you translate. */
+export type SignUpLabels = {
+  name: string
+  email: string
+  password: string
+  divider: string
+  /** `{provider}` is replaced with the provider name. */
+  continueWith: string
+  signInPrompt: string
+  signInLink: string
+}
+
+const DEFAULT_LABELS: SignUpLabels = {
+  name: "Name",
+  email: "Email",
+  password: "Password",
+  divider: "or",
+  continueWith: "Continue with {provider}",
+  signInPrompt: "Already have an account?",
+  signInLink: "Sign in",
+}
+
 export type SignUpProps = {
   title?: string
   description?: string
+  logo?: ReactNode
   providers?: AuthProvider[]
+  providersPosition?: "top" | "bottom"
   submitLabel?: string
   signInHref?: string
+  labels?: Partial<SignUpLabels>
   className?: string
   onSubmit?: (values: {
     name: string
@@ -37,33 +63,45 @@ export type SignUpProps = {
 export function SignUp({
   title = "Create your account",
   description = "Start with your email. You can add a passkey later.",
+  logo,
   providers = DEFAULT_PROVIDERS,
+  providersPosition = "bottom",
   submitLabel = "Create account",
   signInHref,
+  labels,
   className,
   onSubmit,
   onProvider,
 }: SignUpProps) {
+  // Unique per instance, so two forms on one page keep their own labels.
+  const id = useId()
+  const text = { ...DEFAULT_LABELS, ...labels }
+
+  const providerRow =
+    providers.length > 0 ? (
+      <div className="grid gap-2">
+        {providers.map((provider) => (
+          <Button
+            key={provider.id}
+            type="button"
+            variant="outline"
+            className="w-full"
+            onClick={() => onProvider?.(provider.id)}
+          >
+            <ProviderIcon id={provider.id} />
+            {text.continueWith.replace("{provider}", provider.name)}
+          </Button>
+        ))}
+      </div>
+    ) : null
+  const divider =
+    providers.length > 0 ? <AuthDivider>{text.divider}</AuthDivider> : null
+
   return (
     <AuthFrame className={className}>
-      <AuthHeading title={title} description={description} />
-      {providers.length > 0 ? (
-        <div className="grid gap-2">
-          {providers.map((provider) => (
-            <Button
-              key={provider.id}
-              type="button"
-              variant="outline"
-              className="w-full"
-              onClick={() => onProvider?.(provider.id)}
-            >
-              <ProviderIcon id={provider.id} />
-              Continue with {provider.name}
-            </Button>
-          ))}
-        </div>
-      ) : null}
-      {providers.length > 0 ? <AuthDivider /> : null}
+      <AuthHeading title={title} description={description} logo={logo} />
+      {providersPosition === "top" ? providerRow : null}
+      {providersPosition === "top" ? divider : null}
       <form
         className="grid gap-4"
         onSubmit={(event) => {
@@ -77,13 +115,18 @@ export function SignUp({
         }}
       >
         <div className="grid gap-2">
-          <Label htmlFor="name">Name</Label>
-          <Input id="name" name="name" autoComplete="name" required />
+          <Label htmlFor={`${id}-name`}>{text.name}</Label>
+          <Input
+            id={`${id}-name`}
+            name="name"
+            autoComplete="name"
+            required
+          />
         </div>
         <div className="grid gap-2">
-          <Label htmlFor="signup-email">Email</Label>
+          <Label htmlFor={`${id}-email`}>{text.email}</Label>
           <Input
-            id="signup-email"
+            id={`${id}-email`}
             name="email"
             type="email"
             autoComplete="email"
@@ -91,9 +134,9 @@ export function SignUp({
           />
         </div>
         <div className="grid gap-2">
-          <Label htmlFor="signup-password">Password</Label>
+          <Label htmlFor={`${id}-password`}>{text.password}</Label>
           <Input
-            id="signup-password"
+            id={`${id}-password`}
             name="password"
             type="password"
             autoComplete="new-password"
@@ -105,14 +148,16 @@ export function SignUp({
           {submitLabel}
         </Button>
       </form>
+      {providersPosition === "bottom" ? divider : null}
+      {providersPosition === "bottom" ? providerRow : null}
       {signInHref ? (
         <AuthFooter>
-          Already have an account?{" "}
+          {text.signInPrompt}{" "}
           <a
             href={signInHref}
             className="font-medium text-foreground underline-offset-4 hover:underline"
           >
-            Sign in
+            {text.signInLink}
           </a>
         </AuthFooter>
       ) : null}

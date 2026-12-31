@@ -63,46 +63,69 @@ export function Otp({
           if (code.length === length) void onSubmit?.(code)
         }}
       >
-        <fieldset className="flex justify-center gap-2 border-0 p-0">
+        <fieldset className="flex min-w-0 items-center justify-center gap-2 border-0 p-0">
           <legend className="sr-only">One-time passcode</legend>
-          {"12345678".slice(0, length).split("").map((slot, index) => (
-            <input
-              key={slot}
-              ref={(node) => {
-                inputs.current[index] = node
-              }}
-              value={digits[index] ?? ""}
-              inputMode="numeric"
-              autoComplete={index === 0 ? "one-time-code" : "off"}
-              aria-label={`Digit ${index + 1} of ${length}`}
-              maxLength={length}
-              className={cn(
-                "size-11 rounded-md border bg-transparent text-center font-mono text-lg",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-              )}
-              onChange={(event) => write(index, event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === "Backspace" && !digits[index] && index > 0) {
-                  event.preventDefault()
-                  const next = [...digits]
-                  next[index - 1] = ""
-                  commit(next, index - 1)
-                }
-                if (event.key === "ArrowLeft" && index > 0) {
-                  inputs.current[index - 1]?.focus()
-                }
-                if (event.key === "ArrowRight" && index < length - 1) {
-                  inputs.current[index + 1]?.focus()
-                }
-              }}
-              onPaste={(event) => {
-                const text = event.clipboardData.getData("text")
-                if (!/\d/.test(text)) return
-                event.preventDefault()
-                write(index, text)
-              }}
-            />
-          ))}
+          {[0, 1].map((group) => {
+            const mid = Math.ceil(length / 2)
+            const start = group === 0 ? 0 : mid
+            const count = (group === 0 ? mid : length) - start
+            if (count <= 0) return null
+            return (
+              <span key={group} className="contents">
+                {group === 1 ? (
+                  <span
+                    aria-hidden="true"
+                    className="text-lg leading-none text-muted-foreground"
+                  >
+                    -
+                  </span>
+                ) : null}
+                <span className="flex min-w-0 gap-1.5">
+                  {Array.from({ length: count }, (_, offset) => {
+                    const index = start + offset
+                    return (
+                      <input
+                        key={index}
+                        ref={(node) => {
+                          inputs.current[index] = node
+                        }}
+                        value={digits[index] ?? ""}
+                        inputMode="numeric"
+                        autoComplete={index === 0 ? "one-time-code" : "off"}
+                        aria-label={`Digit ${index + 1} of ${length}`}
+                        maxLength={length}
+                        className={cn(
+                          "h-11 w-full min-w-0 max-w-11 rounded-md border bg-transparent text-center font-mono text-lg",
+                          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                        )}
+                        onChange={(event) => write(index, event.target.value)}
+                        onKeyDown={(event) => {
+                          if (event.key === "Backspace" && !digits[index] && index > 0) {
+                            event.preventDefault()
+                            const next = [...digits]
+                            next[index - 1] = ""
+                            commit(next, index - 1)
+                          }
+                          if (event.key === "ArrowLeft" && index > 0) {
+                            inputs.current[index - 1]?.focus()
+                          }
+                          if (event.key === "ArrowRight" && index < length - 1) {
+                            inputs.current[index + 1]?.focus()
+                          }
+                        }}
+                        onPaste={(event) => {
+                          const text = event.clipboardData.getData("text")
+                          if (!/\d/.test(text)) return
+                          event.preventDefault()
+                          write(index, text)
+                        }}
+                      />
+                    )
+                  })}
+                </span>
+              </span>
+            )
+          })}
         </fieldset>
         <Button type="submit" className="w-full" disabled={code.length !== length}>
           {submitLabel}

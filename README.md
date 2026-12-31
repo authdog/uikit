@@ -11,6 +11,8 @@
 <p align="center">
   <a href="https://www.authdog.com/product/uikit">Site</a>
   ·
+  <a href="https://authdog.github.io/uikit/">Storybook</a>
+  ·
   <a href="#install">Install</a>
   ·
   <a href="#features">Features</a>
@@ -18,6 +20,8 @@
   <a href="#docs">Docs</a>
   ·
   <a href="#usage">Usage</a>
+  ·
+  <a href="#develop">Develop</a>
   ·
   <a href="#license">License</a>
 </p>
@@ -55,12 +59,15 @@ bunx --bun shadcn@latest add https://www.authdog.com/r/auth.json
 
 - The files land in `components/auth`. Edit the markup, the copy, and the layout there.
 - Screens use the shadcn `button`, `input`, and `label`, and the CSS variables from `shadcn init`.
-- Sign-in, sign-up, one-time passcode, magic link, password reset, sessions, sign-in methods, and an account menu.
+- Sign-in, sign-up, one-time passcode, magic link, password reset, sessions, sign-in methods, an account menu, organization members, and an organization switcher.
 - Each screen takes callbacks. Point them at the Authdog SDK or at your own API.
+- Sign-in and sign-up take your logo, put providers above or below the form, and read every fixed string from `labels`, so you can translate them.
 
 ## Docs
 
 https://www.authdog.com/product/uikit
+
+Every screen, with its props and a theme switcher, is in the [Storybook](https://authdog.github.io/uikit/).
 
 ## Usage
 
@@ -77,8 +84,43 @@ Add one screen with `https://www.authdog.com/r/<name>.json`. To use `@authdog/si
 | `sessions` | Devices on the account, and a sign-out for each |
 | `security` | Passkeys, authenticator, email codes, password |
 | `user-menu` | Avatar button that opens the account menu |
+| `members` | People in an organization, with search, roles, and invite |
+| `org-switcher` | Menu that switches the active organization |
 
 `SignIn` calls `onSubmit` with `{ email, password }` and `onProvider` with the provider id (`google`, `github`, `microsoft`, `apple`, or any id you pass).
+
+Sign-in and sign-up also take:
+
+| Prop | What it does |
+| --- | --- |
+| `logo` | Your mark, shown above the title |
+| `providersPosition` | `"top"` or `"bottom"` (the default) |
+| `labels` | Any of the fixed strings: field labels, the divider, `Continue with {provider}`, the footer link |
+| `withPassword` | Sign-in only. `false` asks for the email alone, for passcode or magic link flows |
+
+```tsx
+<SignIn
+  logo={<Logo />}
+  title="Connectez-vous à Northwind"
+  submitLabel="Continuer"
+  withPassword={false}
+  providersPosition="top"
+  labels={{ email: "E-mail", divider: "ou", continueWith: "Continuer avec {provider}" }}
+/>
+```
+
+## Develop
+
+```bash
+bun install
+bun run storybook        # every screen on http://localhost:6006
+bun run typecheck
+bun run registry         # rebuild public/r from src and registry.json
+```
+
+Sources are in `src/components/auth`. `registry.json` lists what each item installs, and `bun run registry` writes the JSON that `shadcn add` reads. Run it after you change a source file and commit the result. Stories are in `stories`, one file per screen.
+
+The `button`, `input`, and `label` in `src/components/ui` are stand-ins so this repo builds on its own. They are not part of the kit: `shadcn add` installs the real ones in your project.
 
 ## License
 

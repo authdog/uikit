@@ -7,7 +7,7 @@
       "name": "auth",
       "type": "registry:block",
       "title": "Auth UI kit",
-      "description": "Sign-in, sign-up, passcode, magic link, password reset, sessions, security, and the account menu.",
+      "description": "Sign-in, sign-up, passcode, magic link, password reset, sessions, security, members, the organization switcher, and the account menu.",
       "dependencies": ["lucide-react"],
       "registryDependencies": ["button", "input", "label"],
       "files": [
@@ -21,7 +21,9 @@
         { "path": "src/components/auth/reset-password.tsx", "type": "registry:component", "target": "components/auth/reset-password.tsx" },
         { "path": "src/components/auth/sessions.tsx", "type": "registry:component", "target": "components/auth/sessions.tsx" },
         { "path": "src/components/auth/security.tsx", "type": "registry:component", "target": "components/auth/security.tsx" },
-        { "path": "src/components/auth/user-menu.tsx", "type": "registry:component", "target": "components/auth/user-menu.tsx" }
+        { "path": "src/components/auth/user-menu.tsx", "type": "registry:component", "target": "components/auth/user-menu.tsx" },
+        { "path": "src/components/auth/members.tsx", "type": "registry:component", "target": "components/auth/members.tsx" },
+        { "path": "src/components/auth/org-switcher.tsx", "type": "registry:component", "target": "components/auth/org-switcher.tsx" }
       ]
     },
     {
@@ -124,6 +126,29 @@
       "registryDependencies": ["button"],
       "files": [
         { "path": "src/components/auth/user-menu.tsx", "type": "registry:component", "target": "components/auth/user-menu.tsx" }
+      ]
+    },
+    {
+      "name": "members",
+      "type": "registry:block",
+      "title": "Members",
+      "description": "People in an organization, with search, roles, and an invite button.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button", "input"],
+      "files": [
+        { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
+        { "path": "src/components/auth/members.tsx", "type": "registry:component", "target": "components/auth/members.tsx" }
+      ]
+    },
+    {
+      "name": "org-switcher",
+      "type": "registry:block",
+      "title": "Organization switcher",
+      "description": "A menu that switches the active organization.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button"],
+      "files": [
+        { "path": "src/components/auth/org-switcher.tsx", "type": "registry:component", "target": "components/auth/org-switcher.tsx" }
       ]
     }
   ]

@@ -1,0 +1,30 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+
+<Meta title="Introduction" />
+
+# Authdog UI kit
+
+Authentication screens you copy into your project and theme like shadcn. Each screen in the sidebar is the same file `shadcn add` writes into `components/auth`.
+
+## Install
+
+The project needs [Bun](https://bun.sh) and a [shadcn](https://ui.shadcn.com) setup (Tailwind and CSS variables).
+
+```bash
+bunx --bun shadcn@latest add https://www.authdog.com/r/auth.json
+```
+
+To add one screen, use `https://www.authdog.com/r/<name>.json`. The names are in the [README](https://github.com/authdog/uikit#usage).
+
+## Try a theme
+
+The toolbar above each story sets light or dark, the primary color, the corner radius, and the font. These are the CSS variables your shadcn project already has, so a screen looks the same in your app once the values match.
+
+## See what a screen sends
+
+Every screen takes callbacks such as `onSubmit` and `onProvider`. Fill in a form or click a button, then open the Actions panel under the story to read what the callback received.
+
+## More
+
+- [What the kit covers](https://www.authdog.com/product/uikit)
+- [Source on GitHub](https://github.com/authdog/uikit)

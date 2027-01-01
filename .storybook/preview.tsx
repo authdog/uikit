@@ -64,7 +64,7 @@ export default definePreview({
         style={themeStyle(context.globals)}
         className={`flex justify-center bg-muted px-4 py-10 text-foreground ${
           context.globals.mode === "dark" ? "dark" : ""
-        } ${context.viewMode === "docs" ? "" : "min-h-screen items-start"}`}
+        } ${context.viewMode === "docs" ? "" : "min-h-screen items-center"}`}
       >
         <Story />
       </div>

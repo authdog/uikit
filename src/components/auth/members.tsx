@@ -1,6 +1,6 @@
 "use client"
 
-import { Search } from "lucide-react"
+import { ChevronDown, Search } from "lucide-react"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -106,23 +106,29 @@ export function Members({
               </span>
             </span>
             {onChangeRole ? (
-              <select
-                aria-label={`Role of ${member.name}`}
-                className="h-9 shrink-0 cursor-pointer rounded-md border border-input bg-background px-2 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                value={roleOf(member)}
-                onChange={async (event) => {
-                  const to = event.target.value
-                  await onChangeRole(member.id, to)
-                  setChanged((all) => ({
-                    ...all,
-                    [member.id]: { from: member.role, to },
-                  }))
-                }}
-              >
-                {[...new Set([...roles, roleOf(member)])].map((role) => (
-                  <option key={role}>{role}</option>
-                ))}
-              </select>
+              <span className="relative inline-flex shrink-0">
+                <select
+                  aria-label={`Role of ${member.name}`}
+                  className="h-9 cursor-pointer appearance-none rounded-md border border-input bg-background pl-2.5 pr-8 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  value={roleOf(member)}
+                  onChange={async (event) => {
+                    const to = event.target.value
+                    await onChangeRole(member.id, to)
+                    setChanged((all) => ({
+                      ...all,
+                      [member.id]: { from: member.role, to },
+                    }))
+                  }}
+                >
+                  {[...new Set([...roles, roleOf(member)])].map((role) => (
+                    <option key={role}>{role}</option>
+                  ))}
+                </select>
+                <ChevronDown
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-1/2 right-2.5 size-3.5 -translate-y-1/2 text-muted-foreground"
+                />
+              </span>
             ) : (
               <span className="shrink-0 rounded-md border px-2 py-0.5 text-xs text-muted-foreground">
                 {member.role}

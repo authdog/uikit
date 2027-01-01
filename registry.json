@@ -7,7 +7,7 @@
       "name": "auth",
       "type": "registry:block",
       "title": "Auth UI kit",
-      "description": "Sign-in, sign-up, passcode, magic link, password reset, sessions, security, members, the organization switcher, and the account menu.",
+      "description": "Sign-in, sign-up, SSO, passcode, magic link, password reset, multi-factor setup, app consent, profile, sessions, security, members, the organization switcher, and the account menu.",
       "dependencies": ["lucide-react"],
       "registryDependencies": ["button", "input", "label"],
       "files": [
@@ -23,7 +23,18 @@
         { "path": "src/components/auth/security.tsx", "type": "registry:component", "target": "components/auth/security.tsx" },
         { "path": "src/components/auth/user-menu.tsx", "type": "registry:component", "target": "components/auth/user-menu.tsx" },
         { "path": "src/components/auth/members.tsx", "type": "registry:component", "target": "components/auth/members.tsx" },
-        { "path": "src/components/auth/org-switcher.tsx", "type": "registry:component", "target": "components/auth/org-switcher.tsx" }
+        { "path": "src/components/auth/org-switcher.tsx", "type": "registry:component", "target": "components/auth/org-switcher.tsx" },
+        { "path": "src/components/auth/sso-sign-in.tsx", "type": "registry:component", "target": "components/auth/sso-sign-in.tsx" },
+        { "path": "src/components/auth/verify-email.tsx", "type": "registry:component", "target": "components/auth/verify-email.tsx" },
+        { "path": "src/components/auth/account-chooser.tsx", "type": "registry:component", "target": "components/auth/account-chooser.tsx" },
+        { "path": "src/components/auth/oauth-consent.tsx", "type": "registry:component", "target": "components/auth/oauth-consent.tsx" },
+        { "path": "src/components/auth/copy-field.tsx", "type": "registry:component", "target": "components/auth/copy-field.tsx" },
+        { "path": "src/components/auth/authenticator-setup.tsx", "type": "registry:component", "target": "components/auth/authenticator-setup.tsx" },
+        { "path": "src/components/auth/passkeys.tsx", "type": "registry:component", "target": "components/auth/passkeys.tsx" },
+        { "path": "src/components/auth/recovery-codes.tsx", "type": "registry:component", "target": "components/auth/recovery-codes.tsx" },
+        { "path": "src/components/auth/profile.tsx", "type": "registry:component", "target": "components/auth/profile.tsx" },
+        { "path": "src/components/auth/connected-apps.tsx", "type": "registry:component", "target": "components/auth/connected-apps.tsx" },
+        { "path": "src/components/auth/delete-account.tsx", "type": "registry:component", "target": "components/auth/delete-account.tsx" }
       ]
     },
     {
@@ -149,6 +160,304 @@
       "registryDependencies": ["button"],
       "files": [
         { "path": "src/components/auth/org-switcher.tsx", "type": "registry:component", "target": "components/auth/org-switcher.tsx" }
+      ]
+    },
+    {
+      "name": "sso-sign-in",
+      "type": "registry:block",
+      "title": "Single sign-on",
+      "description": "Work email or company domain, then on to the identity provider.",
+      "registryDependencies": ["button", "input", "label"],
+      "files": [
+        { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
+        { "path": "src/components/auth/sso-sign-in.tsx", "type": "registry:component", "target": "components/auth/sso-sign-in.tsx" }
+      ]
+    },
+    {
+      "name": "verify-email",
+      "type": "registry:block",
+      "title": "Verify email",
+      "description": "Tells a new user to open the verification link, and resends it.",
+      "registryDependencies": ["button"],
+      "files": [
+        { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
+        { "path": "src/components/auth/verify-email.tsx", "type": "registry:component", "target": "components/auth/verify-email.tsx" }
+      ]
+    },
+    {
+      "name": "account-chooser",
+      "type": "registry:block",
+      "title": "Account chooser",
+      "description": "Picks one of the accounts on this device, or adds another.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button"],
+      "files": [
+        { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
+        { "path": "src/components/auth/account-chooser.tsx", "type": "registry:component", "target": "components/auth/account-chooser.tsx" }
+      ]
+    },
+    {
+      "name": "oauth-consent",
+      "type": "registry:block",
+      "title": "App consent",
+      "description": "Shows what an app asks for, and allows or denies it.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button"],
+      "files": [
+        { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
+        { "path": "src/components/auth/oauth-consent.tsx", "type": "registry:component", "target": "components/auth/oauth-consent.tsx" }
+      ]
+    },
+    {
+      "name": "authenticator-setup",
+      "type": "registry:block",
+      "title": "Authenticator setup",
+      "description": "QR code, setup key, and the first code from the app.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button", "input", "label"],
+      "files": [
+        { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
+        { "path": "src/components/auth/copy-field.tsx", "type": "registry:component", "target": "components/auth/copy-field.tsx" },
+        { "path": "src/components/auth/authenticator-setup.tsx", "type": "registry:component", "target": "components/auth/authenticator-setup.tsx" }
+      ]
+    },
+    {
+      "name": "passkeys",
+      "type": "registry:block",
+      "title": "Passkeys",
+      "description": "Passkeys on the account, with add and remove.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button"],
+      "files": [
+        { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
+        { "path": "src/components/auth/passkeys.tsx", "type": "registry:component", "target": "components/auth/passkeys.tsx" }
+      ]
+    },
+    {
+      "name": "recovery-codes",
+      "type": "registry:block",
+      "title": "Recovery codes",
+      "description": "One-time codes to copy or download, with a check that they are saved.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button"],
+      "files": [
+        { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
+        { "path": "src/components/auth/recovery-codes.tsx", "type": "registry:component", "target": "components/auth/recovery-codes.tsx" }
+      ]
+    },
+    {
+      "name": "profile",
+      "type": "registry:block",
+      "title": "Profile",
+      "description": "Name, username, photo, and email.",
+      "registryDependencies": ["button", "input", "label"],
+      "files": [
+        { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
+        { "path": "src/components/auth/profile.tsx", "type": "registry:component", "target": "components/auth/profile.tsx" }
+      ]
+    },
+    {
+      "name": "connected-apps",
+      "type": "registry:block",
+      "title": "Connected apps",
+      "description": "Apps the user allowed, with a way to disconnect one.",
+      "registryDependencies": ["button"],
+      "files": [
+        { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
+        { "path": "src/components/auth/connected-apps.tsx", "type": "registry:component", "target": "components/auth/connected-apps.tsx" }
+      ]
+    },
+    {
+      "name": "delete-account",
+      "type": "registry:block",
+      "title": "Delete account",
+      "description": "Says what is lost, and asks the user to type their email.",
+      "registryDependencies": ["button", "input", "label"],
+      "files": [
+        { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
+        { "path": "src/components/auth/delete-account.tsx", "type": "registry:component", "target": "components/auth/delete-account.tsx" }
+      ]
+    },
+    {
+      "name": "enterprise",
+      "type": "registry:block",
+      "title": "Enterprise UI kit",
+      "description": "Organization settings, invitations, roles, groups, SSO, directory sync, domains, API keys, webhooks, the audit log, and AI agents.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button", "input", "label"],
+      "files": [
+        { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
+        { "path": "src/components/auth/create-organization.tsx", "type": "registry:component", "target": "components/auth/create-organization.tsx" },
+        { "path": "src/components/auth/panel-frame.tsx", "type": "registry:component", "target": "components/auth/panel-frame.tsx" },
+        { "path": "src/components/auth/organization-settings.tsx", "type": "registry:component", "target": "components/auth/organization-settings.tsx" },
+        { "path": "src/components/auth/invitations.tsx", "type": "registry:component", "target": "components/auth/invitations.tsx" },
+        { "path": "src/components/auth/accept-invitation.tsx", "type": "registry:component", "target": "components/auth/accept-invitation.tsx" },
+        { "path": "src/components/auth/roles.tsx", "type": "registry:component", "target": "components/auth/roles.tsx" },
+        { "path": "src/components/auth/groups.tsx", "type": "registry:component", "target": "components/auth/groups.tsx" },
+        { "path": "src/components/auth/copy-field.tsx", "type": "registry:component", "target": "components/auth/copy-field.tsx" },
+        { "path": "src/components/auth/sso-connection.tsx", "type": "registry:component", "target": "components/auth/sso-connection.tsx" },
+        { "path": "src/components/auth/directory-sync.tsx", "type": "registry:component", "target": "components/auth/directory-sync.tsx" },
+        { "path": "src/components/auth/domains.tsx", "type": "registry:component", "target": "components/auth/domains.tsx" },
+        { "path": "src/components/auth/api-keys.tsx", "type": "registry:component", "target": "components/auth/api-keys.tsx" },
+        { "path": "src/components/auth/webhooks.tsx", "type": "registry:component", "target": "components/auth/webhooks.tsx" },
+        { "path": "src/components/auth/audit-log.tsx", "type": "registry:component", "target": "components/auth/audit-log.tsx" },
+        { "path": "src/components/auth/agents.tsx", "type": "registry:component", "target": "components/auth/agents.tsx" }
+      ]
+    },
+    {
+      "name": "create-organization",
+      "type": "registry:block",
+      "title": "Create organization",
+      "description": "Name and URL name, which follows the name until it is edited.",
+      "registryDependencies": ["button", "input", "label"],
+      "files": [
+        { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
+        { "path": "src/components/auth/create-organization.tsx", "type": "registry:component", "target": "components/auth/create-organization.tsx" }
+      ]
+    },
+    {
+      "name": "organization-settings",
+      "type": "registry:block",
+      "title": "Organization settings",
+      "description": "Name, description, sign-in rules, and deletion.",
+      "registryDependencies": ["button", "input", "label"],
+      "files": [
+        { "path": "src/components/auth/panel-frame.tsx", "type": "registry:component", "target": "components/auth/panel-frame.tsx" },
+        { "path": "src/components/auth/organization-settings.tsx", "type": "registry:component", "target": "components/auth/organization-settings.tsx" }
+      ]
+    },
+    {
+      "name": "invitations",
+      "type": "registry:block",
+      "title": "Invitations",
+      "description": "Invites people with a role, and lists who has not joined.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button", "input", "label"],
+      "files": [
+        { "path": "src/components/auth/panel-frame.tsx", "type": "registry:component", "target": "components/auth/panel-frame.tsx" },
+        { "path": "src/components/auth/invitations.tsx", "type": "registry:component", "target": "components/auth/invitations.tsx" }
+      ]
+    },
+    {
+      "name": "accept-invitation",
+      "type": "registry:block",
+      "title": "Accept invitation",
+      "description": "What an invited person sees before they join.",
+      "registryDependencies": ["button"],
+      "files": [
+        { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
+        { "path": "src/components/auth/accept-invitation.tsx", "type": "registry:component", "target": "components/auth/accept-invitation.tsx" }
+      ]
+    },
+    {
+      "name": "roles",
+      "type": "registry:block",
+      "title": "Roles",
+      "description": "A grid of roles and permissions, saved together.",
+      "registryDependencies": ["button"],
+      "files": [
+        { "path": "src/components/auth/panel-frame.tsx", "type": "registry:component", "target": "components/auth/panel-frame.tsx" },
+        { "path": "src/components/auth/roles.tsx", "type": "registry:component", "target": "components/auth/roles.tsx" }
+      ]
+    },
+    {
+      "name": "groups",
+      "type": "registry:block",
+      "title": "Groups",
+      "description": "Groups with a role, including ones synced from a directory.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button", "input", "label"],
+      "files": [
+        { "path": "src/components/auth/panel-frame.tsx", "type": "registry:component", "target": "components/auth/panel-frame.tsx" },
+        { "path": "src/components/auth/groups.tsx", "type": "registry:component", "target": "components/auth/groups.tsx" }
+      ]
+    },
+    {
+      "name": "sso-connection",
+      "type": "registry:block",
+      "title": "SSO connection",
+      "description": "Connects a SAML or OpenID Connect identity provider.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button", "input", "label"],
+      "files": [
+        { "path": "src/components/auth/copy-field.tsx", "type": "registry:component", "target": "components/auth/copy-field.tsx" },
+        { "path": "src/components/auth/panel-frame.tsx", "type": "registry:component", "target": "components/auth/panel-frame.tsx" },
+        { "path": "src/components/auth/sso-connection.tsx", "type": "registry:component", "target": "components/auth/sso-connection.tsx" }
+      ]
+    },
+    {
+      "name": "directory-sync",
+      "type": "registry:block",
+      "title": "Directory sync",
+      "description": "SCIM base URL, a token shown once, and recent activity.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button", "input", "label"],
+      "files": [
+        { "path": "src/components/auth/copy-field.tsx", "type": "registry:component", "target": "components/auth/copy-field.tsx" },
+        { "path": "src/components/auth/panel-frame.tsx", "type": "registry:component", "target": "components/auth/panel-frame.tsx" },
+        { "path": "src/components/auth/directory-sync.tsx", "type": "registry:component", "target": "components/auth/directory-sync.tsx" }
+      ]
+    },
+    {
+      "name": "domains",
+      "type": "registry:block",
+      "title": "Domains",
+      "description": "Adds a domain and verifies it with a DNS record.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button", "input", "label"],
+      "files": [
+        { "path": "src/components/auth/copy-field.tsx", "type": "registry:component", "target": "components/auth/copy-field.tsx" },
+        { "path": "src/components/auth/panel-frame.tsx", "type": "registry:component", "target": "components/auth/panel-frame.tsx" },
+        { "path": "src/components/auth/domains.tsx", "type": "registry:component", "target": "components/auth/domains.tsx" }
+      ]
+    },
+    {
+      "name": "api-keys",
+      "type": "registry:block",
+      "title": "API keys",
+      "description": "Creates a key, shows it once, and revokes old ones.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button", "input", "label"],
+      "files": [
+        { "path": "src/components/auth/copy-field.tsx", "type": "registry:component", "target": "components/auth/copy-field.tsx" },
+        { "path": "src/components/auth/panel-frame.tsx", "type": "registry:component", "target": "components/auth/panel-frame.tsx" },
+        { "path": "src/components/auth/api-keys.tsx", "type": "registry:component", "target": "components/auth/api-keys.tsx" }
+      ]
+    },
+    {
+      "name": "webhooks",
+      "type": "registry:block",
+      "title": "Webhooks",
+      "description": "Endpoints and the events each one gets.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button", "input", "label"],
+      "files": [
+        { "path": "src/components/auth/panel-frame.tsx", "type": "registry:component", "target": "components/auth/panel-frame.tsx" },
+        { "path": "src/components/auth/webhooks.tsx", "type": "registry:component", "target": "components/auth/webhooks.tsx" }
+      ]
+    },
+    {
+      "name": "audit-log",
+      "type": "registry:block",
+      "title": "Audit log",
+      "description": "Who changed what, with search, an action filter, and export.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button", "input"],
+      "files": [
+        { "path": "src/components/auth/panel-frame.tsx", "type": "registry:component", "target": "components/auth/panel-frame.tsx" },
+        { "path": "src/components/auth/audit-log.tsx", "type": "registry:component", "target": "components/auth/audit-log.tsx" }
+      ]
+    },
+    {
+      "name": "agents",
+      "type": "registry:block",
+      "title": "AI agents",
+      "description": "Agents, the tools they may call, and calls that wait for approval.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button"],
+      "files": [
+        { "path": "src/components/auth/panel-frame.tsx", "type": "registry:component", "target": "components/auth/panel-frame.tsx" },
+        { "path": "src/components/auth/agents.tsx", "type": "registry:component", "target": "components/auth/agents.tsx" }
       ]
     }
   ]

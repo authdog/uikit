@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "passkeys",
+  "type": "registry:block",
+  "title": "Passkeys",
+  "description": "Passkeys on the account, with add and remove.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "path": "components/auth/auth-frame.tsx",
+      "type": "registry:component",
+      "target": "components/auth/auth-frame.tsx",
+      "content": "import type { ReactNode } from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport function AuthFrame({\n  className,\n  children,\n}: {\n  className?: string\n  children: ReactNode\n}) {\n  return (\n    <div\n      className={cn(\n        \"mx-auto w-full max-w-[400px] rounded-xl border bg-card text-card-foreground shadow-sm\",\n        className,\n      )}\n    >\n      <div className=\"flex flex-col gap-6 p-6 sm:p-8\">{children}</div>\n    </div>\n  )\n}\n\nexport function AuthHeading({\n  title,\n  description,\n  logo,\n}: {\n  title: string\n  description?: string\n  /** Your mark, above the title. Any node: an <img>, an <svg>, a letter. */\n  logo?: ReactNode\n}) {\n  return (\n    <div className=\"space-y-1.5 text-center\">\n      {logo ? (\n        <div className=\"mx-auto mb-4 grid size-12 place-items-center overflow-hidden rounded-xl bg-primary text-primary-foreground [&_img]:size-full [&_img]:object-cover [&_svg]:size-6\">\n          {logo}\n        </div>\n      ) : null}\n      <h1 className=\"text-xl font-semibold tracking-tight\">{title}</h1>\n      {description ? (\n        <p className=\"text-sm text-balance text-muted-foreground\">\n          {description}\n        </p>\n      ) : null}\n    </div>\n  )\n}\n\nexport function AuthDivider({ children = \"or\" }: { children?: ReactNode }) {\n  return (\n    <div className=\"relative text-center text-xs uppercase tracking-wide text-muted-foreground\">\n      <div className=\"absolute inset-0 flex items-center\" aria-hidden>\n        <span className=\"w-full border-t\" />\n      </div>\n      <span className=\"relative bg-card px-2\">{children}</span>\n    </div>\n  )\n}\n\nexport function AuthFooter({ children }: { children: ReactNode }) {\n  return (\n    <p className=\"text-center text-sm text-muted-foreground\">{children}</p>\n  )\n}\n"
+    },
+    {
+      "path": "components/auth/passkeys.tsx",
+      "type": "registry:component",
+      "target": "components/auth/passkeys.tsx",
+      "content": "\"use client\"\n\nimport { Fingerprint } from \"lucide-react\"\nimport { useState } from \"react\"\nimport { Button } from \"@/components/ui/button\"\nimport { AuthFrame, AuthHeading } from \"@/components/auth/auth-frame\"\n\nexport type Passkey = {\n  id: string\n  name: string\n  detail: string\n}\n\nconst DEFAULT_PASSKEYS: Passkey[] = [\n  { id: \"mac\", name: \"MacBook Pro\", detail: \"Added March 3 · Used today\" },\n  { id: \"key\", name: \"Security key\", detail: \"Added January 12 · Never used\" },\n]\n\nexport type PasskeysProps = {\n  title?: string\n  description?: string\n  passkeys?: Passkey[]\n  addLabel?: string\n  className?: string\n  /** Start the WebAuthn registration here. */\n  onAdd?: () => void | Promise<void>\n  onRemove?: (id: string) => void | Promise<void>\n}\n\nexport function Passkeys({\n  title = \"Passkeys\",\n  description = \"Sign in with your fingerprint, face, or a security key.\",\n  passkeys = DEFAULT_PASSKEYS,\n  addLabel = \"Add a passkey\",\n  className,\n  onAdd,\n  onRemove,\n}: PasskeysProps) {\n  const [removed, setRemoved] = useState<string[]>([])\n  const visible = passkeys.filter((passkey) => !removed.includes(passkey.id))\n\n  return (\n    <AuthFrame className={className}>\n      <AuthHeading title={title} description={description} />\n      <ul className=\"grid gap-2\">\n        {visible.map((passkey) => (\n          <li\n            key={passkey.id}\n            className=\"flex min-w-0 items-center gap-3 rounded-lg border px-3 py-2.5\"\n          >\n            <Fingerprint className=\"size-4 shrink-0 text-muted-foreground\" />\n            <span className=\"min-w-0 flex-1\">\n              <span className=\"block truncate text-sm font-medium\">\n                {passkey.name}\n              </span>\n              <span className=\"block truncate text-xs text-muted-foreground\">\n                {passkey.detail}\n              </span>\n            </span>\n            {onRemove ? (\n              <Button\n                type=\"button\"\n                variant=\"ghost\"\n                size=\"sm\"\n                aria-label={`Remove ${passkey.name}`}\n                onClick={async () => {\n                  await onRemove(passkey.id)\n                  setRemoved((ids) => [...ids, passkey.id])\n                }}\n              >\n                Remove\n              </Button>\n            ) : null}\n          </li>\n        ))}\n        {visible.length === 0 ? (\n          <li className=\"py-4 text-center text-sm text-muted-foreground\">\n            No passkeys yet.\n          </li>\n        ) : null}\n      </ul>\n      <Button type=\"button\" className=\"w-full\" onClick={() => void onAdd?.()}>\n        {addLabel}\n      </Button>\n    </AuthFrame>\n  )\n}\n"
+    }
+  ]
+}

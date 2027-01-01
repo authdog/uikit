@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "oauth-consent",
+  "type": "registry:block",
+  "title": "App consent",
+  "description": "Shows what an app asks for, and allows or denies it.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "path": "components/auth/auth-frame.tsx",
+      "type": "registry:component",
+      "target": "components/auth/auth-frame.tsx",
+      "content": "import type { ReactNode } from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport function AuthFrame({\n  className,\n  children,\n}: {\n  className?: string\n  children: ReactNode\n}) {\n  return (\n    <div\n      className={cn(\n        \"mx-auto w-full max-w-[400px] rounded-xl border bg-card text-card-foreground shadow-sm\",\n        className,\n      )}\n    >\n      <div className=\"flex flex-col gap-6 p-6 sm:p-8\">{children}</div>\n    </div>\n  )\n}\n\nexport function AuthHeading({\n  title,\n  description,\n  logo,\n}: {\n  title: string\n  description?: string\n  /** Your mark, above the title. Any node: an <img>, an <svg>, a letter. */\n  logo?: ReactNode\n}) {\n  return (\n    <div className=\"space-y-1.5 text-center\">\n      {logo ? (\n        <div className=\"mx-auto mb-4 grid size-12 place-items-center overflow-hidden rounded-xl bg-primary text-primary-foreground [&_img]:size-full [&_img]:object-cover [&_svg]:size-6\">\n          {logo}\n        </div>\n      ) : null}\n      <h1 className=\"text-xl font-semibold tracking-tight\">{title}</h1>\n      {description ? (\n        <p className=\"text-sm text-balance text-muted-foreground\">\n          {description}\n        </p>\n      ) : null}\n    </div>\n  )\n}\n\nexport function AuthDivider({ children = \"or\" }: { children?: ReactNode }) {\n  return (\n    <div className=\"relative text-center text-xs uppercase tracking-wide text-muted-foreground\">\n      <div className=\"absolute inset-0 flex items-center\" aria-hidden>\n        <span className=\"w-full border-t\" />\n      </div>\n      <span className=\"relative bg-card px-2\">{children}</span>\n    </div>\n  )\n}\n\nexport function AuthFooter({ children }: { children: ReactNode }) {\n  return (\n    <p className=\"text-center text-sm text-muted-foreground\">{children}</p>\n  )\n}\n"
+    },
+    {
+      "path": "components/auth/oauth-consent.tsx",
+      "type": "registry:component",
+      "target": "components/auth/oauth-consent.tsx",
+      "content": "\"use client\"\n\nimport { Check } from \"lucide-react\"\nimport type { ReactNode } from \"react\"\nimport { Button } from \"@/components/ui/button\"\nimport { AuthFrame, AuthHeading } from \"@/components/auth/auth-frame\"\n\nexport type ConsentScope = {\n  id: string\n  name: string\n  detail?: string\n}\n\nconst DEFAULT_SCOPES: ConsentScope[] = [\n  { id: \"profile\", name: \"See your name and photo\" },\n  { id: \"email\", name: \"See your email address\" },\n  {\n    id: \"offline_access\",\n    name: \"Stay connected\",\n    detail: \"Keeps access when you are not using the app.\",\n  },\n]\n\nexport type OAuthConsentProps = {\n  appName?: string\n  logo?: ReactNode\n  /** The account that grants access. */\n  email?: string\n  /** Where the browser goes next, so the user can check it. */\n  redirectHost?: string\n  scopes?: ConsentScope[]\n  allowLabel?: string\n  denyLabel?: string\n  className?: string\n  onAllow?: (scopeIds: string[]) => void | Promise<void>\n  onDeny?: () => void | Promise<void>\n}\n\nexport function OAuthConsent({\n  appName = \"Juniper Reports\",\n  logo,\n  email = \"alex@northwind.dev\",\n  redirectHost,\n  scopes = DEFAULT_SCOPES,\n  allowLabel = \"Allow\",\n  denyLabel = \"Cancel\",\n  className,\n  onAllow,\n  onDeny,\n}: OAuthConsentProps) {\n  return (\n    <AuthFrame className={className}>\n      <AuthHeading\n        title={`${appName} wants access`}\n        description={`Signed in as ${email}`}\n        logo={logo}\n      />\n      <div className=\"grid gap-3\">\n        <p className=\"text-sm\">This will let {appName}:</p>\n        <ul className=\"divide-y rounded-lg border\">\n          {scopes.map((scope) => (\n            <li key={scope.id} className=\"flex gap-3 px-3 py-2.5\">\n              <Check className=\"mt-0.5 size-4 shrink-0 text-muted-foreground\" />\n              <span className=\"min-w-0\">\n                <span className=\"block text-sm\">{scope.name}</span>\n                {scope.detail ? (\n                  <span className=\"block text-xs text-muted-foreground\">\n                    {scope.detail}\n                  </span>\n                ) : null}\n              </span>\n            </li>\n          ))}\n        </ul>\n      </div>\n      <div className=\"grid grid-cols-2 gap-2\">\n        <Button type=\"button\" variant=\"outline\" onClick={() => void onDeny?.()}>\n          {denyLabel}\n        </Button>\n        <Button\n          type=\"button\"\n          onClick={() => void onAllow?.(scopes.map((scope) => scope.id))}\n        >\n          {allowLabel}\n        </Button>\n      </div>\n      {redirectHost ? (\n        <p className=\"text-center text-xs text-muted-foreground\">\n          You will be sent to{\" \"}\n          <span className=\"font-medium text-foreground\">{redirectHost}</span>.\n        </p>\n      ) : null}\n    </AuthFrame>\n  )\n}\n"
+    }
+  ]
+}

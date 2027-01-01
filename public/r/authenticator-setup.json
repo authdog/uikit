@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "authenticator-setup",
+  "type": "registry:block",
+  "title": "Authenticator setup",
+  "description": "QR code, setup key, and the first code from the app.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button",
+    "input",
+    "label"
+  ],
+  "files": [
+    {
+      "path": "components/auth/auth-frame.tsx",
+      "type": "registry:component",
+      "target": "components/auth/auth-frame.tsx",
+      "content": "import type { ReactNode } from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport function AuthFrame({\n  className,\n  children,\n}: {\n  className?: string\n  children: ReactNode\n}) {\n  return (\n    <div\n      className={cn(\n        \"mx-auto w-full max-w-[400px] rounded-xl border bg-card text-card-foreground shadow-sm\",\n        className,\n      )}\n    >\n      <div className=\"flex flex-col gap-6 p-6 sm:p-8\">{children}</div>\n    </div>\n  )\n}\n\nexport function AuthHeading({\n  title,\n  description,\n  logo,\n}: {\n  title: string\n  description?: string\n  /** Your mark, above the title. Any node: an <img>, an <svg>, a letter. */\n  logo?: ReactNode\n}) {\n  return (\n    <div className=\"space-y-1.5 text-center\">\n      {logo ? (\n        <div className=\"mx-auto mb-4 grid size-12 place-items-center overflow-hidden rounded-xl bg-primary text-primary-foreground [&_img]:size-full [&_img]:object-cover [&_svg]:size-6\">\n          {logo}\n        </div>\n      ) : null}\n      <h1 className=\"text-xl font-semibold tracking-tight\">{title}</h1>\n      {description ? (\n        <p className=\"text-sm text-balance text-muted-foreground\">\n          {description}\n        </p>\n      ) : null}\n    </div>\n  )\n}\n\nexport function AuthDivider({ children = \"or\" }: { children?: ReactNode }) {\n  return (\n    <div className=\"relative text-center text-xs uppercase tracking-wide text-muted-foreground\">\n      <div className=\"absolute inset-0 flex items-center\" aria-hidden>\n        <span className=\"w-full border-t\" />\n      </div>\n      <span className=\"relative bg-card px-2\">{children}</span>\n    </div>\n  )\n}\n\nexport function AuthFooter({ children }: { children: ReactNode }) {\n  return (\n    <p className=\"text-center text-sm text-muted-foreground\">{children}</p>\n  )\n}\n"
+    },
+    {
+      "path": "components/auth/copy-field.tsx",
+      "type": "registry:component",
+      "target": "components/auth/copy-field.tsx",
+      "content": "\"use client\"\n\nimport { Check, Copy } from \"lucide-react\"\nimport { useId, useState } from \"react\"\nimport { Button } from \"@/components/ui/button\"\nimport { Input } from \"@/components/ui/input\"\nimport { Label } from \"@/components/ui/label\"\n\n/** A read-only value with a copy button: a URL, a key, a DNS record. */\nexport function CopyField({ label, value }: { label: string; value: string }) {\n  const id = useId()\n  const [copied, setCopied] = useState(false)\n\n  return (\n    <div className=\"grid min-w-0 gap-2\">\n      <Label htmlFor={id}>{label}</Label>\n      <div className=\"flex gap-2\">\n        <Input\n          id={id}\n          readOnly\n          value={value}\n          className=\"min-w-0 flex-1 font-mono text-xs\"\n          onFocus={(event) => event.currentTarget.select()}\n        />\n        <Button\n          type=\"button\"\n          variant=\"outline\"\n          size=\"icon\"\n          className=\"shrink-0\"\n          aria-label={copied ? `${label} copied` : `Copy ${label}`}\n          onClick={async () => {\n            await navigator.clipboard.writeText(value)\n            setCopied(true)\n          }}\n        >\n          {copied ? <Check /> : <Copy />}\n        </Button>\n      </div>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "components/auth/authenticator-setup.tsx",
+      "type": "registry:component",
+      "target": "components/auth/authenticator-setup.tsx",
+      "content": "\"use client\"\n\nimport { type ReactNode, useId } from \"react\"\nimport { Button } from \"@/components/ui/button\"\nimport { Input } from \"@/components/ui/input\"\nimport { Label } from \"@/components/ui/label\"\nimport { AuthFrame, AuthHeading } from \"@/components/auth/auth-frame\"\nimport { CopyField } from \"@/components/auth/copy-field\"\n\nexport type AuthenticatorSetupProps = {\n  title?: string\n  description?: string\n  /** The QR code of the otpauth:// URI, as an <img> or <svg>. */\n  qrCode: ReactNode\n  /** The same secret as text, for people who cannot scan. */\n  secret: string\n  submitLabel?: string\n  /** Shown under the field, for example when the code is wrong. */\n  error?: string\n  className?: string\n  onSubmit?: (code: string) => void | Promise<void>\n  onCancel?: () => void | Promise<void>\n}\n\nexport function AuthenticatorSetup({\n  title = \"Set up an authenticator app\",\n  description = \"Scan the code, then enter the 6 digits the app shows.\",\n  qrCode,\n  secret,\n  submitLabel = \"Turn on\",\n  error,\n  className,\n  onSubmit,\n  onCancel,\n}: AuthenticatorSetupProps) {\n  const id = useId()\n\n  return (\n    <AuthFrame className={className}>\n      <AuthHeading title={title} description={description} />\n      {/* White in dark mode too: scanners need the contrast. */}\n      <div className=\"mx-auto grid size-48 place-items-center rounded-lg border bg-white p-3 text-black [&_img]:size-full [&_svg]:size-full\">\n        {qrCode}\n      </div>\n      <CopyField label=\"Setup key\" value={secret} />\n      <form\n        className=\"grid gap-4\"\n        onSubmit={(event) => {\n          event.preventDefault()\n          const data = new FormData(event.currentTarget)\n          void onSubmit?.(String(data.get(\"code\") ?? \"\"))\n        }}\n      >\n        <div className=\"grid gap-2\">\n          <Label htmlFor={id}>6-digit code</Label>\n          <Input\n            id={id}\n            name=\"code\"\n            inputMode=\"numeric\"\n            autoComplete=\"one-time-code\"\n            pattern=\"[0-9]{6}\"\n            maxLength={6}\n            title=\"6 digits\"\n            className=\"font-mono\"\n            aria-invalid={error ? true : undefined}\n            aria-describedby={error ? `${id}-error` : undefined}\n            required\n          />\n          {error ? (\n            <p id={`${id}-error`} role=\"alert\" className=\"text-sm\">\n              {error}\n            </p>\n          ) : null}\n        </div>\n        <Button type=\"submit\" className=\"w-full\">\n          {submitLabel}\n        </Button>\n        {onCancel ? (\n          <Button\n            type=\"button\"\n            variant=\"ghost\"\n            className=\"w-full\"\n            onClick={() => void onCancel()}\n          >\n            Cancel\n          </Button>\n        ) : null}\n      </form>\n    </AuthFrame>\n  )\n}\n"
+    }
+  ]
+}

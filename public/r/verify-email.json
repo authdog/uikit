@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "verify-email",
+  "type": "registry:block",
+  "title": "Verify email",
+  "description": "Tells a new user to open the verification link, and resends it.",
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "path": "components/auth/auth-frame.tsx",
+      "type": "registry:component",
+      "target": "components/auth/auth-frame.tsx",
+      "content": "import type { ReactNode } from \"react\"\nimport { cn } from \"@/lib/utils\"\n\nexport function AuthFrame({\n  className,\n  children,\n}: {\n  className?: string\n  children: ReactNode\n}) {\n  return (\n    <div\n      className={cn(\n        \"mx-auto w-full max-w-[400px] rounded-xl border bg-card text-card-foreground shadow-sm\",\n        className,\n      )}\n    >\n      <div className=\"flex flex-col gap-6 p-6 sm:p-8\">{children}</div>\n    </div>\n  )\n}\n\nexport function AuthHeading({\n  title,\n  description,\n  logo,\n}: {\n  title: string\n  description?: string\n  /** Your mark, above the title. Any node: an <img>, an <svg>, a letter. */\n  logo?: ReactNode\n}) {\n  return (\n    <div className=\"space-y-1.5 text-center\">\n      {logo ? (\n        <div className=\"mx-auto mb-4 grid size-12 place-items-center overflow-hidden rounded-xl bg-primary text-primary-foreground [&_img]:size-full [&_img]:object-cover [&_svg]:size-6\">\n          {logo}\n        </div>\n      ) : null}\n      <h1 className=\"text-xl font-semibold tracking-tight\">{title}</h1>\n      {description ? (\n        <p className=\"text-sm text-balance text-muted-foreground\">\n          {description}\n        </p>\n      ) : null}\n    </div>\n  )\n}\n\nexport function AuthDivider({ children = \"or\" }: { children?: ReactNode }) {\n  return (\n    <div className=\"relative text-center text-xs uppercase tracking-wide text-muted-foreground\">\n      <div className=\"absolute inset-0 flex items-center\" aria-hidden>\n        <span className=\"w-full border-t\" />\n      </div>\n      <span className=\"relative bg-card px-2\">{children}</span>\n    </div>\n  )\n}\n\nexport function AuthFooter({ children }: { children: ReactNode }) {\n  return (\n    <p className=\"text-center text-sm text-muted-foreground\">{children}</p>\n  )\n}\n"
+    },
+    {
+      "path": "components/auth/verify-email.tsx",
+      "type": "registry:component",
+      "target": "components/auth/verify-email.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\nimport { Button } from \"@/components/ui/button\"\nimport { AuthFrame, AuthHeading } from \"@/components/auth/auth-frame\"\n\nexport type VerifyEmailProps = {\n  title?: string\n  email?: string\n  resendLabel?: string\n  resentMessage?: string\n  className?: string\n  onResend?: () => void | Promise<void>\n  onChangeEmail?: () => void | Promise<void>\n}\n\nexport function VerifyEmail({\n  title = \"Verify your email\",\n  email = \"alex@northwind.dev\",\n  resendLabel = \"Resend email\",\n  resentMessage = \"We sent another link.\",\n  className,\n  onResend,\n  onChangeEmail,\n}: VerifyEmailProps) {\n  const [pending, setPending] = useState(false)\n  const [resent, setResent] = useState(false)\n\n  return (\n    <AuthFrame className={className}>\n      <AuthHeading\n        title={title}\n        description={`Open the link we sent to ${email} to finish setting up your account.`}\n      />\n      <div className=\"grid gap-2\">\n        <Button\n          type=\"button\"\n          className=\"w-full\"\n          disabled={pending}\n          onClick={async () => {\n            setPending(true)\n            setResent(false)\n            try {\n              await onResend?.()\n              setResent(true)\n            } finally {\n              setPending(false)\n            }\n          }}\n        >\n          {resendLabel}\n        </Button>\n        {onChangeEmail ? (\n          <Button\n            type=\"button\"\n            variant=\"ghost\"\n            className=\"w-full\"\n            onClick={() => void onChangeEmail()}\n          >\n            Use a different email\n          </Button>\n        ) : null}\n      </div>\n      <p\n        role=\"status\"\n        className=\"text-center text-sm text-muted-foreground empty:hidden\"\n      >\n        {resent ? resentMessage : null}\n      </p>\n    </AuthFrame>\n  )\n}\n"
+    }
+  ]
+}

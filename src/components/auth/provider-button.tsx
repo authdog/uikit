@@ -22,7 +22,7 @@ export function ProviderButton({
     <Button
       type="button"
       variant="outline"
-      className="w-full"
+      className="relative w-full"
       disabled={disabled}
       aria-busy={pending || undefined}
       onClick={onClick}
@@ -30,7 +30,7 @@ export function ProviderButton({
       {pending ? <LoaderCircle className="animate-spin" /> : icon}
       <span className="truncate">{children}</span>
       {badge ? (
-        <span className="shrink-0 rounded-md border px-1.5 py-0.5 text-xs font-normal text-muted-foreground">
+        <span className="absolute top-0 right-2.5 z-10 -translate-y-1/2 rounded-full border border-input bg-background px-2.5 py-0.5 text-[11px] leading-tight font-medium text-muted-foreground shadow-sm">
           {badge}
         </span>
       ) : null}

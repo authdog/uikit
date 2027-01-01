@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react"
 import type { ReactNode, SelectHTMLAttributes } from "react"
 import { cn } from "@/lib/utils"
 
@@ -121,12 +122,18 @@ export function PanelSelect({
   ...props
 }: SelectHTMLAttributes<HTMLSelectElement>) {
   return (
-    <select
-      className={cn(
-        "h-10 rounded-md border border-input bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-        className,
-      )}
-      {...props}
-    />
+    <span className="relative inline-flex">
+      <select
+        className={cn(
+          "peer h-10 w-full cursor-pointer appearance-none rounded-md border border-input bg-background pl-3 pr-9 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
+          className,
+        )}
+        {...props}
+      />
+      <ChevronDown
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground peer-disabled:opacity-50"
+      />
+    </span>
   )
 }

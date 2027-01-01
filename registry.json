@@ -390,6 +390,7 @@
       "type": "registry:block",
       "title": "Organization settings",
       "description": "Name, description, sign-in rules, and deletion.",
+      "dependencies": ["lucide-react"],
       "registryDependencies": ["button", "input", "label"],
       "files": [
         { "path": "src/components/auth/panel-frame.tsx", "type": "registry:component", "target": "components/auth/panel-frame.tsx" },
@@ -424,6 +425,7 @@
       "type": "registry:block",
       "title": "Roles",
       "description": "A grid of roles and permissions, saved together.",
+      "dependencies": ["lucide-react"],
       "registryDependencies": ["button"],
       "files": [
         { "path": "src/components/auth/panel-frame.tsx", "type": "registry:component", "target": "components/auth/panel-frame.tsx" },

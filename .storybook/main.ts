@@ -19,6 +19,7 @@ export default defineMain({
           "Verify email",
           "Account chooser",
           "App consent",
+          "Waitlist",
         ],
         "Recovery",
         ["Forgot password", "Reset password"],
@@ -26,7 +27,9 @@ export default defineMain({
         ["Authenticator setup", "Passkeys", "Recovery codes"],
         "Account",
         [
+          "Account settings",
           "Profile",
+          "Emails and phone numbers",
           "Sessions",
           "Sign-in methods",
           "Connected apps",
@@ -36,6 +39,8 @@ export default defineMain({
         "Organizations",
         [
           "Organization switcher",
+          "Organization list",
+          "Organization profile",
           "Create organization",
           "Organization settings",
           "Members",

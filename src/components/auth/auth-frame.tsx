@@ -63,3 +63,22 @@ export function AuthFooter({ children }: { children: ReactNode }) {
     <p className="text-center text-sm text-muted-foreground">{children}</p>
   )
 }
+
+/** A problem with the whole form, such as a wrong password. */
+export function AuthError({
+  id,
+  children,
+}: {
+  id?: string
+  children: ReactNode
+}) {
+  return (
+    <p
+      id={id}
+      role="alert"
+      className="rounded-lg border border-foreground/30 bg-muted px-3 py-2 text-sm"
+    >
+      {children}
+    </p>
+  )
+}

@@ -10,3 +10,7 @@ const meta = preview.meta({
 
 /** Asks for an email, then shows where the link was sent. Submit to see it. */
 export const Default = meta.story()
+
+export const WithError = meta.story({
+  args: { error: "We could not send the link. Try again." },
+})

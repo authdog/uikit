@@ -1,31 +1,76 @@
 "use client"
 
-import { useRef, useState } from "react"
+import { type ReactNode, useEffect, useId, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
-import { AuthFrame, AuthHeading } from "@/components/auth/auth-frame"
+import { AuthError, AuthFrame, AuthHeading } from "@/components/auth/auth-frame"
 import { cn } from "@/lib/utils"
 
 export type OtpProps = {
   title?: string
   description?: string
   length?: number
+  /** Join the boxes on each side of the separator into one segmented field. */
+  grouped?: boolean
+  /** Submits once the last digit is in. */
+  autoSubmit?: boolean
+  /** Shown above the boxes, for example after a wrong code. */
+  error?: string
   submitLabel?: string
+  resendLabel?: string
+  /** Seconds before the code can be sent again. */
+  resendAfter?: number
+  otherMethodLabel?: string
+  /** The line at the bottom. Pass `null` to leave it out. */
+  hint?: ReactNode
   className?: string
   onSubmit?: (code: string) => void | Promise<void>
+  /** Shows the resend button when set. Use it for email and text codes. */
+  onResend?: () => void | Promise<void>
+  /** Shows the "Use another method" button when set. */
+  onOtherMethod?: () => void | Promise<void>
 }
 
 export function Otp({
   title = "Check your authenticator app",
   description = "Enter the 6-digit code to continue.",
   length = 6,
+  grouped = false,
+  autoSubmit = false,
+  error,
   submitLabel = "Verify",
+  resendLabel = "Resend code",
+  resendAfter = 30,
+  otherMethodLabel = "Use another method",
+  hint = "Open the authenticator app registered to this account.",
   className,
   onSubmit,
+  onResend,
+  onOtherMethod,
 }: OtpProps) {
   const [digits, setDigits] = useState<string[]>(() =>
     Array.from({ length }, () => ""),
   )
+  const [pending, setPending] = useState(false)
+  const [wait, setWait] = useState(resendAfter)
   const inputs = useRef<Array<HTMLInputElement | null>>([])
+  const errorId = useId()
+  const canResend = Boolean(onResend)
+
+  useEffect(() => {
+    if (!canResend || wait <= 0) return
+    const timer = setTimeout(() => setWait(wait - 1), 1000)
+    return () => clearTimeout(timer)
+  }, [canResend, wait])
+
+  async function submit(value: string) {
+    if (pending || value.length !== length) return
+    setPending(true)
+    try {
+      await onSubmit?.(value)
+    } finally {
+      setPending(false)
+    }
+  }
 
   function commit(next: string[], focusAt: number) {
     setDigits(next)
@@ -49,6 +94,7 @@ export function Otp({
     }
     const focusAt = Math.min(index + slice.length, length - 1)
     commit(next, focusAt)
+    if (autoSubmit) void submit(next.join(""))
   }
 
   const code = digits.join("")
@@ -56,11 +102,12 @@ export function Otp({
   return (
     <AuthFrame className={className}>
       <AuthHeading title={title} description={description} />
+      {error ? <AuthError id={errorId}>{error}</AuthError> : null}
       <form
         className="grid gap-4"
         onSubmit={(event) => {
           event.preventDefault()
-          if (code.length === length) void onSubmit?.(code)
+          void submit(code)
         }}
       >
         <fieldset className="flex min-w-0 items-center justify-center gap-2 border-0 p-0">
@@ -80,7 +127,7 @@ export function Otp({
                     -
                   </span>
                 ) : null}
-                <span className="flex min-w-0 gap-1.5">
+                <span className={cn("flex min-w-0", !grouped && "gap-1.5")}>
                   {Array.from({ length: count }, (_, offset) => {
                     const index = start + offset
                     return (
@@ -93,10 +140,16 @@ export function Otp({
                         inputMode="numeric"
                         autoComplete={index === 0 ? "one-time-code" : "off"}
                         aria-label={`Digit ${index + 1} of ${length}`}
+                        aria-invalid={error ? true : undefined}
+                        aria-describedby={error ? errorId : undefined}
                         maxLength={length}
                         className={cn(
-                          "h-11 w-full min-w-0 max-w-11 rounded-md border bg-transparent text-center font-mono text-lg",
+                          "h-11 w-full min-w-0 max-w-11 border bg-transparent text-center font-mono text-lg",
                           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                          grouped
+                            ? "relative -ml-px first:ml-0 first:rounded-l-md last:rounded-r-md focus-visible:z-10"
+                            : "rounded-md",
+                          error && "border-foreground/50",
                         )}
                         onChange={(event) => write(index, event.target.value)}
                         onKeyDown={(event) => {
@@ -127,13 +180,41 @@ export function Otp({
             )
           })}
         </fieldset>
-        <Button type="submit" className="w-full" disabled={code.length !== length}>
+        <Button type="submit" className="w-full" disabled={pending || code.length !== length}>
           {submitLabel}
         </Button>
       </form>
-      <p className="text-center text-sm text-muted-foreground">
-        Open the authenticator app registered to this account.
-      </p>
+      {onResend || onOtherMethod ? (
+        <div className="grid gap-2">
+          {onResend ? (
+            <Button
+              type="button"
+              variant="ghost"
+              className="w-full"
+              disabled={wait > 0}
+              onClick={() => {
+                setWait(resendAfter)
+                void onResend()
+              }}
+            >
+              {wait > 0 ? `${resendLabel} (${wait})` : resendLabel}
+            </Button>
+          ) : null}
+          {onOtherMethod ? (
+            <Button
+              type="button"
+              variant="ghost"
+              className="w-full"
+              onClick={() => void onOtherMethod()}
+            >
+              {otherMethodLabel}
+            </Button>
+          ) : null}
+        </div>
+      ) : null}
+      {hint ? (
+        <p className="text-center text-sm text-muted-foreground">{hint}</p>
+      ) : null}
     </AuthFrame>
   )
 }

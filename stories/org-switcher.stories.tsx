@@ -18,3 +18,18 @@ const meta = preview.meta({
 
 /** Click it to pick another organization. */
 export const Default = meta.story()
+
+/** With a personal account, an invitation, and a link to the settings. */
+export const Full = meta.story({
+  args: {
+    personalAccount: { id: "me", name: "Alex Chen", detail: "Personal account" },
+    organizations: [
+      { id: "northwind", name: "Northwind", detail: "Admin" },
+      { id: "juniper", name: "Juniper Labs", detail: "Member" },
+    ],
+    activeId: "northwind",
+    invitations: [{ id: "harbor", name: "Harbor Freight Co", detail: "Invited" }],
+    onManage: fn(),
+    onAcceptInvitation: fn(),
+  },
+})

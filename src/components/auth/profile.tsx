@@ -109,7 +109,7 @@ export function Profile({
             {onChangeEmail ? (
               <button
                 type="button"
-                className="text-sm text-muted-foreground underline-offset-4 hover:underline"
+                className="cursor-pointer text-sm text-muted-foreground underline-offset-4 hover:underline"
                 onClick={() => void onChangeEmail()}
               >
                 Change

@@ -99,6 +99,10 @@ Add one screen with `https://www.authdog.com/r/<name>.json`. To use `@authdog/si
 | `profile` | Name, username, photo, and email |
 | `connected-apps` | Apps the user allowed, with a way to disconnect one |
 | `delete-account` | Says what is lost, and asks the user to type their email |
+| `waitlist` | Asks for an email, then shows that the person is on the list |
+| `organization-list` | Full-page organization picker, with invitations and the personal account |
+| `contact-methods` | Emails and phone numbers, with verify, primary, and remove |
+| `user-profile` | The account screens in one card, with room for your own pages |
 
 The enterprise screens, for the admins of an organization:
 
@@ -118,8 +122,9 @@ The enterprise screens, for the admins of an organization:
 | `webhooks` | Endpoints and the events each one gets |
 | `audit-log` | Who changed what, with search, an action filter, and export |
 | `agents` | Agents, the tools they may call, and calls that wait for approval |
+| `organization-profile` | Settings, members, invitations, and domains in one card |
 
-`SignIn` calls `onSubmit` with `{ email, password }` and `onProvider` with the provider id (`google`, `github`, `microsoft`, `apple`, or any id you pass).
+`SignIn` calls `onSubmit` with `{ email, password, identifier, identifierType }` and `onProvider` with the provider id (`google`, `github`, `microsoft`, `apple`, or any id you pass).
 
 Sign-in and sign-up also take:
 
@@ -128,7 +133,13 @@ Sign-in and sign-up also take:
 | `logo` | Your mark, shown above the title |
 | `providersPosition` | `"top"` or `"bottom"` (the default) |
 | `labels` | Any of the fixed strings: field labels, the divider, `Continue with {provider}`, the footer link |
-| `withPassword` | Sign-in only. `false` asks for the email alone, for passcode or magic link flows |
+| `withPassword` | `false` leaves the password out, for passcode or magic link flows |
+| `error` | A message above the form |
+| `identifiers` | Sign-in only. Any of `"email"` (the default), `"username"`, and `"phone"` |
+| `onPasskey` | Sign-in only. Shows a passkey button |
+| `lastUsed` | Sign-in only. A provider id or `"passkey"`, marked with a badge |
+| `withName`, `withUsername`, `withPhone` | Sign-up only. Which fields to show |
+| `terms` | Sign-up only. Text for a required checkbox |
 
 ```tsx
 <SignIn

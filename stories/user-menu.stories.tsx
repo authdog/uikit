@@ -18,3 +18,18 @@ const meta = preview.meta({
 
 /** Avatar button. Click it to open the menu. */
 export const Default = meta.story()
+
+/** Manage account, your own entries, and the other accounts on this device. */
+export const ManyAccounts = meta.story({
+  args: {
+    showName: false,
+    items: [{ id: "billing", label: "Billing", onSelect: fn() }],
+    accounts: [
+      { id: "personal", name: "Alex Chen", email: "alex@example.com" },
+    ],
+    onManageAccount: fn(),
+    onSwitchAccount: fn(),
+    onAddAccount: fn(),
+    onSignOutAll: fn(),
+  },
+})

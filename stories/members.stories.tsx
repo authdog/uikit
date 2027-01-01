@@ -15,3 +15,8 @@ export const Default = meta.story()
 export const WithRemove = meta.story({
   args: { onRemove: fn() },
 })
+
+/** Pass `onChangeRole` and each role becomes a select. */
+export const WithRoles = meta.story({
+  args: { onChangeRole: fn() },
+})

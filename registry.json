@@ -34,7 +34,14 @@
         { "path": "src/components/auth/recovery-codes.tsx", "type": "registry:component", "target": "components/auth/recovery-codes.tsx" },
         { "path": "src/components/auth/profile.tsx", "type": "registry:component", "target": "components/auth/profile.tsx" },
         { "path": "src/components/auth/connected-apps.tsx", "type": "registry:component", "target": "components/auth/connected-apps.tsx" },
-        { "path": "src/components/auth/delete-account.tsx", "type": "registry:component", "target": "components/auth/delete-account.tsx" }
+        { "path": "src/components/auth/delete-account.tsx", "type": "registry:component", "target": "components/auth/delete-account.tsx" },
+        { "path": "src/components/auth/avatar.tsx", "type": "registry:component", "target": "components/auth/avatar.tsx" },
+        { "path": "src/components/auth/provider-button.tsx", "type": "registry:component", "target": "components/auth/provider-button.tsx" },
+        { "path": "src/components/auth/waitlist.tsx", "type": "registry:component", "target": "components/auth/waitlist.tsx" },
+        { "path": "src/components/auth/organization-list.tsx", "type": "registry:component", "target": "components/auth/organization-list.tsx" },
+        { "path": "src/components/auth/contact-methods.tsx", "type": "registry:component", "target": "components/auth/contact-methods.tsx" },
+        { "path": "src/components/auth/settings-shell.tsx", "type": "registry:component", "target": "components/auth/settings-shell.tsx" },
+        { "path": "src/components/auth/user-profile.tsx", "type": "registry:component", "target": "components/auth/user-profile.tsx" }
       ]
     },
     {
@@ -47,7 +54,8 @@
       "files": [
         { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
         { "path": "src/components/auth/provider-icon.tsx", "type": "registry:component", "target": "components/auth/provider-icon.tsx" },
-        { "path": "src/components/auth/sign-in.tsx", "type": "registry:component", "target": "components/auth/sign-in.tsx" }
+        { "path": "src/components/auth/sign-in.tsx", "type": "registry:component", "target": "components/auth/sign-in.tsx" },
+        { "path": "src/components/auth/provider-button.tsx", "type": "registry:component", "target": "components/auth/provider-button.tsx" }
       ]
     },
     {
@@ -60,7 +68,8 @@
       "files": [
         { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
         { "path": "src/components/auth/provider-icon.tsx", "type": "registry:component", "target": "components/auth/provider-icon.tsx" },
-        { "path": "src/components/auth/sign-up.tsx", "type": "registry:component", "target": "components/auth/sign-up.tsx" }
+        { "path": "src/components/auth/sign-up.tsx", "type": "registry:component", "target": "components/auth/sign-up.tsx" },
+        { "path": "src/components/auth/provider-button.tsx", "type": "registry:component", "target": "components/auth/provider-button.tsx" }
       ]
     },
     {
@@ -124,6 +133,7 @@
       "type": "registry:block",
       "title": "Sign-in methods",
       "description": "Passkeys, authenticator, email codes, password, and recovery codes.",
+      "registryDependencies": ["button"],
       "files": [
         { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
         { "path": "src/components/auth/security.tsx", "type": "registry:component", "target": "components/auth/security.tsx" }
@@ -136,7 +146,8 @@
       "description": "Avatar button that opens the signed-in account menu.",
       "registryDependencies": ["button"],
       "files": [
-        { "path": "src/components/auth/user-menu.tsx", "type": "registry:component", "target": "components/auth/user-menu.tsx" }
+        { "path": "src/components/auth/user-menu.tsx", "type": "registry:component", "target": "components/auth/user-menu.tsx" },
+        { "path": "src/components/auth/avatar.tsx", "type": "registry:component", "target": "components/auth/avatar.tsx" }
       ]
     },
     {
@@ -159,7 +170,8 @@
       "dependencies": ["lucide-react"],
       "registryDependencies": ["button"],
       "files": [
-        { "path": "src/components/auth/org-switcher.tsx", "type": "registry:component", "target": "components/auth/org-switcher.tsx" }
+        { "path": "src/components/auth/org-switcher.tsx", "type": "registry:component", "target": "components/auth/org-switcher.tsx" },
+        { "path": "src/components/auth/avatar.tsx", "type": "registry:component", "target": "components/auth/avatar.tsx" }
       ]
     },
     {
@@ -279,6 +291,61 @@
       ]
     },
     {
+      "name": "waitlist",
+      "type": "registry:block",
+      "title": "Waitlist",
+      "description": "Asks for an email, then shows that the person is on the list.",
+      "registryDependencies": ["button", "input", "label"],
+      "files": [
+        { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
+        { "path": "src/components/auth/waitlist.tsx", "type": "registry:component", "target": "components/auth/waitlist.tsx" }
+      ]
+    },
+    {
+      "name": "organization-list",
+      "type": "registry:block",
+      "title": "Organization list",
+      "description": "Full-page picker with the personal account, organizations, and invitations.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button"],
+      "files": [
+        { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
+        { "path": "src/components/auth/avatar.tsx", "type": "registry:component", "target": "components/auth/avatar.tsx" },
+        { "path": "src/components/auth/org-switcher.tsx", "type": "registry:component", "target": "components/auth/org-switcher.tsx" },
+        { "path": "src/components/auth/organization-list.tsx", "type": "registry:component", "target": "components/auth/organization-list.tsx" }
+      ]
+    },
+    {
+      "name": "contact-methods",
+      "type": "registry:block",
+      "title": "Emails and phone numbers",
+      "description": "Adds, verifies, and removes addresses, and picks the primary one.",
+      "registryDependencies": ["button", "input", "label"],
+      "files": [
+        { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
+        { "path": "src/components/auth/contact-methods.tsx", "type": "registry:component", "target": "components/auth/contact-methods.tsx" }
+      ]
+    },
+    {
+      "name": "user-profile",
+      "type": "registry:block",
+      "title": "Account settings",
+      "description": "Profile, emails, sign-in methods, sessions, and connected apps in one card.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button", "input", "label"],
+      "files": [
+        { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
+        { "path": "src/components/auth/settings-shell.tsx", "type": "registry:component", "target": "components/auth/settings-shell.tsx" },
+        { "path": "src/components/auth/profile.tsx", "type": "registry:component", "target": "components/auth/profile.tsx" },
+        { "path": "src/components/auth/contact-methods.tsx", "type": "registry:component", "target": "components/auth/contact-methods.tsx" },
+        { "path": "src/components/auth/security.tsx", "type": "registry:component", "target": "components/auth/security.tsx" },
+        { "path": "src/components/auth/sessions.tsx", "type": "registry:component", "target": "components/auth/sessions.tsx" },
+        { "path": "src/components/auth/connected-apps.tsx", "type": "registry:component", "target": "components/auth/connected-apps.tsx" },
+        { "path": "src/components/auth/delete-account.tsx", "type": "registry:component", "target": "components/auth/delete-account.tsx" },
+        { "path": "src/components/auth/user-profile.tsx", "type": "registry:component", "target": "components/auth/user-profile.tsx" }
+      ]
+    },
+    {
       "name": "enterprise",
       "type": "registry:block",
       "title": "Enterprise UI kit",
@@ -301,7 +368,10 @@
         { "path": "src/components/auth/api-keys.tsx", "type": "registry:component", "target": "components/auth/api-keys.tsx" },
         { "path": "src/components/auth/webhooks.tsx", "type": "registry:component", "target": "components/auth/webhooks.tsx" },
         { "path": "src/components/auth/audit-log.tsx", "type": "registry:component", "target": "components/auth/audit-log.tsx" },
-        { "path": "src/components/auth/agents.tsx", "type": "registry:component", "target": "components/auth/agents.tsx" }
+        { "path": "src/components/auth/agents.tsx", "type": "registry:component", "target": "components/auth/agents.tsx" },
+        { "path": "src/components/auth/members.tsx", "type": "registry:component", "target": "components/auth/members.tsx" },
+        { "path": "src/components/auth/settings-shell.tsx", "type": "registry:component", "target": "components/auth/settings-shell.tsx" },
+        { "path": "src/components/auth/organization-profile.tsx", "type": "registry:component", "target": "components/auth/organization-profile.tsx" }
       ]
     },
     {
@@ -458,6 +528,25 @@
       "files": [
         { "path": "src/components/auth/panel-frame.tsx", "type": "registry:component", "target": "components/auth/panel-frame.tsx" },
         { "path": "src/components/auth/agents.tsx", "type": "registry:component", "target": "components/auth/agents.tsx" }
+      ]
+    },
+    {
+      "name": "organization-profile",
+      "type": "registry:block",
+      "title": "Organization profile",
+      "description": "Settings, members, invitations, and domains in one card.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button", "input", "label"],
+      "files": [
+        { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
+        { "path": "src/components/auth/panel-frame.tsx", "type": "registry:component", "target": "components/auth/panel-frame.tsx" },
+        { "path": "src/components/auth/copy-field.tsx", "type": "registry:component", "target": "components/auth/copy-field.tsx" },
+        { "path": "src/components/auth/settings-shell.tsx", "type": "registry:component", "target": "components/auth/settings-shell.tsx" },
+        { "path": "src/components/auth/organization-settings.tsx", "type": "registry:component", "target": "components/auth/organization-settings.tsx" },
+        { "path": "src/components/auth/members.tsx", "type": "registry:component", "target": "components/auth/members.tsx" },
+        { "path": "src/components/auth/invitations.tsx", "type": "registry:component", "target": "components/auth/invitations.tsx" },
+        { "path": "src/components/auth/domains.tsx", "type": "registry:component", "target": "components/auth/domains.tsx" },
+        { "path": "src/components/auth/organization-profile.tsx", "type": "registry:component", "target": "components/auth/organization-profile.tsx" }
       ]
     }
   ]

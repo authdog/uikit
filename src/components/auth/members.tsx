@@ -26,8 +26,12 @@ export type MembersProps = {
   inviteLabel?: string
   searchPlaceholder?: string
   members?: Member[]
+  /** The choices when `onChangeRole` is set. */
+  roles?: string[]
   className?: string
   onInvite?: () => void | Promise<void>
+  /** Turns each role into a select. The new role shows once this resolves. */
+  onChangeRole?: (id: string, role: string) => void | Promise<void>
   onRemove?: (id: string) => void | Promise<void>
 }
 
@@ -37,18 +41,29 @@ export function Members({
   inviteLabel = "Invite",
   searchPlaceholder = "Search members",
   members = DEFAULT_MEMBERS,
+  roles = ["Admin", "Member", "Viewer"],
   className,
   onInvite,
+  onChangeRole,
   onRemove,
 }: MembersProps) {
   const [query, setQuery] = useState("")
   const [removed, setRemoved] = useState<string[]>([])
+  // Used until `members` catches up, so a later change from outside wins.
+  const [changed, setChanged] = useState<
+    Record<string, { from: string; to: string }>
+  >({})
   const needle = query.trim().toLowerCase()
   const visible = members.filter(
     (member) =>
       !removed.includes(member.id) &&
       `${member.name} ${member.email}`.toLowerCase().includes(needle),
   )
+
+  function roleOf(member: Member) {
+    const change = changed[member.id]
+    return change?.from === member.role ? change.to : member.role
+  }
 
   return (
     <AuthFrame className={className}>
@@ -77,12 +92,12 @@ export function Members({
           <li
             key={member.id}
             // min-w-0: a grid row is as wide as its longest line otherwise.
-            className="flex min-w-0 items-center gap-3 rounded-lg border px-3 py-2.5"
+            className="flex min-w-0 flex-wrap items-center gap-3 rounded-lg border px-3 py-2.5"
           >
             <span className="grid size-8 shrink-0 place-items-center rounded-full bg-muted text-xs font-medium">
               {member.name.slice(0, 1).toUpperCase()}
             </span>
-            <span className="min-w-0 flex-1">
+            <span className="min-w-32 flex-1">
               <span className="block truncate text-sm font-medium">
                 {member.name}
               </span>
@@ -90,9 +105,29 @@ export function Members({
                 {member.email}
               </span>
             </span>
-            <span className="shrink-0 rounded-md border px-2 py-0.5 text-xs text-muted-foreground">
-              {member.role}
-            </span>
+            {onChangeRole ? (
+              <select
+                aria-label={`Role of ${member.name}`}
+                className="h-9 shrink-0 cursor-pointer rounded-md border border-input bg-background px-2 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                value={roleOf(member)}
+                onChange={async (event) => {
+                  const to = event.target.value
+                  await onChangeRole(member.id, to)
+                  setChanged((all) => ({
+                    ...all,
+                    [member.id]: { from: member.role, to },
+                  }))
+                }}
+              >
+                {[...new Set([...roles, roleOf(member)])].map((role) => (
+                  <option key={role}>{role}</option>
+                ))}
+              </select>
+            ) : (
+              <span className="shrink-0 rounded-md border px-2 py-0.5 text-xs text-muted-foreground">
+                {member.role}
+              </span>
+            )}
             {onRemove ? (
               <Button
                 type="button"

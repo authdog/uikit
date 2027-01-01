@@ -41,3 +41,23 @@ export const Spanish = meta.story({
     },
   },
 })
+
+export const AllFields = meta.story({
+  args: {
+    withUsername: true,
+    withPhone: true,
+    terms: (
+      <>
+        I agree to the{" "}
+        <a href="#" className="text-foreground underline underline-offset-4">
+          terms of service
+        </a>
+        .
+      </>
+    ),
+  },
+})
+
+export const WithError = meta.story({
+  args: { error: "An account with that email already exists." },
+})

@@ -60,3 +60,23 @@ export const French = meta.story({
     },
   },
 })
+
+/** One field for email or username, a phone link, a passkey, and a badge. */
+export const AllMethods = meta.story({
+  args: {
+    identifiers: ["email", "username", "phone"],
+    lastUsed: "google",
+    onPasskey: fn(),
+  },
+})
+
+export const WithError = meta.story({
+  args: { error: "That email and password do not match." },
+})
+
+/** The buttons wait for the promise `onSubmit` returns. */
+export const Pending = meta.story({
+  args: {
+    onSubmit: () => new Promise((resolve) => setTimeout(resolve, 2000)),
+  },
+})

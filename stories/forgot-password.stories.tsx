@@ -14,3 +14,7 @@ export const Default = meta.story()
 export const WithSignInLink = meta.story({
   args: { signInHref: "#" },
 })
+
+export const WithError = meta.story({
+  args: { error: "We could not send the link. Try again." },
+})

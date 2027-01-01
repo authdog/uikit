@@ -10,3 +10,7 @@ const meta = preview.meta({
 
 /** A new password and a confirm field that has to match. */
 export const Default = meta.story()
+
+export const WithError = meta.story({
+  args: { error: "This link has expired. Ask for a new one." },
+})

@@ -84,6 +84,30 @@ export const ACCENTS: readonly Accent[] = [
       dark: { primary: "351 95% 71%", foreground: "343 88% 12%" },
     },
   },
+  {
+    value: "orange",
+    title: "Orange",
+    colors: {
+      light: { primary: "17 88% 40%", foreground: "0 0% 100%" },
+      dark: { primary: "27 96% 61%", foreground: "13 81% 10%" },
+    },
+  },
+  {
+    value: "teal",
+    title: "Teal",
+    colors: {
+      light: { primary: "175 77% 26%", foreground: "0 0% 100%" },
+      dark: { primary: "171 77% 64%", foreground: "176 84% 9%" },
+    },
+  },
+  {
+    value: "pink",
+    title: "Pink",
+    colors: {
+      light: { primary: "333 71% 51%", foreground: "0 0% 100%" },
+      dark: { primary: "329 86% 70%", foreground: "336 84% 12%" },
+    },
+  },
 ]
 
 export const RADII = ["0", "0.375", "0.625", "1"] as const

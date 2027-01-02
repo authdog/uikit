@@ -61,7 +61,7 @@ bunx --bun shadcn@latest add https://www.authdog.com/r/enterprise.json   # organ
 - The files land in `components/auth`. Edit the markup, the copy, and the layout there.
 - Screens use the shadcn `button`, `input`, and `label`, and the CSS variables from `shadcn init`.
 - Sign-in, sign-up, one-time passcode, magic link, password reset, sessions, sign-in methods, an account menu, organization members, and an organization switcher.
-- SSO sign-in, email verification, an account chooser, app consent, authenticator setup, passkeys, recovery codes, profile, connected apps, and account deletion.
+- SSO sign-in, email verification, an account chooser, app consent, authenticator setup, passkeys, recovery codes, device codes, profile, connected accounts, connected apps, and account deletion.
 - Enterprise: organization settings, invitations, roles, groups, SSO connections, directory sync, domains, API keys, webhooks, an audit log, and AI agents.
 - Each screen takes callbacks. Point them at the Authdog SDK or at your own API.
 - Sign-in and sign-up take your logo, put providers above or below the form, and read every fixed string from `labels`, so you can translate them.
@@ -102,6 +102,8 @@ Add one screen with `https://www.authdog.com/r/<name>.json`. To use `@authdog/si
 | `waitlist` | Asks for an email, then shows that the person is on the list |
 | `organization-list` | Full-page organization picker, with invitations and the personal account |
 | `contact-methods` | Emails and phone numbers, with verify, primary, and remove |
+| `device-code` | Takes the code a CLI or TV shows, to sign that device in |
+| `connected-accounts` | Social accounts linked to this one, with connect and disconnect |
 | `user-profile` | The account screens in one card, with room for your own pages |
 
 The enterprise screens, for the admins of an organization:

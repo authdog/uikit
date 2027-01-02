@@ -41,7 +41,9 @@
         { "path": "src/components/auth/organization-list.tsx", "type": "registry:component", "target": "components/auth/organization-list.tsx" },
         { "path": "src/components/auth/contact-methods.tsx", "type": "registry:component", "target": "components/auth/contact-methods.tsx" },
         { "path": "src/components/auth/settings-shell.tsx", "type": "registry:component", "target": "components/auth/settings-shell.tsx" },
-        { "path": "src/components/auth/user-profile.tsx", "type": "registry:component", "target": "components/auth/user-profile.tsx" }
+        { "path": "src/components/auth/user-profile.tsx", "type": "registry:component", "target": "components/auth/user-profile.tsx" },
+        { "path": "src/components/auth/device-code.tsx", "type": "registry:component", "target": "components/auth/device-code.tsx" },
+        { "path": "src/components/auth/connected-accounts.tsx", "type": "registry:component", "target": "components/auth/connected-accounts.tsx" }
       ]
     },
     {
@@ -343,6 +345,29 @@
         { "path": "src/components/auth/connected-apps.tsx", "type": "registry:component", "target": "components/auth/connected-apps.tsx" },
         { "path": "src/components/auth/delete-account.tsx", "type": "registry:component", "target": "components/auth/delete-account.tsx" },
         { "path": "src/components/auth/user-profile.tsx", "type": "registry:component", "target": "components/auth/user-profile.tsx" }
+      ]
+    },
+    {
+      "name": "device-code",
+      "type": "registry:block",
+      "title": "Device code",
+      "description": "Takes the code a CLI or TV shows, to sign that device in.",
+      "registryDependencies": ["button", "input", "label"],
+      "files": [
+        { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
+        { "path": "src/components/auth/device-code.tsx", "type": "registry:component", "target": "components/auth/device-code.tsx" }
+      ]
+    },
+    {
+      "name": "connected-accounts",
+      "type": "registry:block",
+      "title": "Connected accounts",
+      "description": "Social accounts linked to this one, with connect and disconnect.",
+      "registryDependencies": ["button"],
+      "files": [
+        { "path": "src/components/auth/auth-frame.tsx", "type": "registry:component", "target": "components/auth/auth-frame.tsx" },
+        { "path": "src/components/auth/provider-icon.tsx", "type": "registry:component", "target": "components/auth/provider-icon.tsx" },
+        { "path": "src/components/auth/connected-accounts.tsx", "type": "registry:component", "target": "components/auth/connected-accounts.tsx" }
       ]
     },
     {
